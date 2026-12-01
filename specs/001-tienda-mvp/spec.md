@@ -51,7 +51,7 @@ Dar a D23 una tienda web donde:
 | Entidad | Datos | Reglas |
 |---|---|---|
 | **Usuario** | nombre, correo, contraseña, rol | El correo es único. El rol es `admin` o `cliente`. La contraseña nunca se guarda tal cual. |
-| **Producto** | nombre, descripción, categoría, precio, tallas, stock, creado por | Ver reglas de negocio RN-01 a RN-05. "Creado por" apunta al Usuario administrador que lo dio de alta. |
+| **Producto** | nombre, descripción, categoría, precio, tallas, stock, creado por | Los datos inválidos se rechazan (RF-13). "Creado por" apunta al Usuario administrador que lo dio de alta. |
 
 **Relación:** un Usuario administrador crea muchos Productos; cada Producto
 tiene exactamente un Usuario que lo creó.
@@ -174,21 +174,7 @@ antes de guardar.
 - **Dado** un stock negativo o con decimales, o una categoría o talla fuera
   de la lista permitida, **entonces** no guarda e indica el campo con error.
 
-## 8. Reglas de negocio
-
-- **RN-01:** el nombre del producto tiene entre 2 y 80 caracteres.
-- **RN-02:** el precio es mayor que 0, en pesos mexicanos (MXN), con hasta 2
-  decimales.
-- **RN-03:** el stock es un número entero mayor o igual a 0.
-- **RN-04:** categorías permitidas: Playeras, Sudaderas, Pantalones, Gorras,
-  Accesorios.
-- **RN-05:** tallas permitidas: XS, S, M, L, XL, XXL y "Única"; un producto
-  tiene al menos una.
-- **RN-06:** solo el rol administrador crea, edita o elimina productos.
-- **RN-07:** el token de acceso caduca a la hora; después hay que volver a
-  iniciar sesión.
-
-## 9. Requisitos no funcionales
+## 8. Requisitos no funcionales
 
 - **RNF-01 Seguridad:** las contraseñas se guardan cifradas; las claves y
   credenciales del sistema no se suben al repositorio (se entrega un archivo
@@ -200,7 +186,7 @@ antes de guardar.
 - **RNF-04 Trazabilidad:** cada requisito se relaciona con una historia en
   Jira, una tarea en `tasks.md`, un commit o Pull Request y una prueba.
 
-## 10. Restricciones
+## 9. Restricciones
 
 Impuestas por la guía del profesor:
 
@@ -213,7 +199,7 @@ Impuestas por la guía del profesor:
 Los detalles técnicos (endpoints, estructura de carpetas, librerías) van en
 `plan.md`, no en este documento.
 
-## 11. Casos límite
+## 10. Casos límite
 
 | Caso | Comportamiento esperado | RF |
 |---|---|---|
@@ -226,7 +212,7 @@ Los detalles técnicos (endpoints, estructura de carpetas, librerías) van en
 | Precio "0", "-50" o "abc" | No se guarda; se indica el error de precio. | RF-13 |
 | Doble clic en "Guardar" | Se crea un solo producto. | RF-09 |
 
-## 12. Criterios de finalización del Sprint
+## 11. Criterios de finalización del Sprint
 
 - Cada RF tiene al menos una prueba que demuestra su cumplimiento.
 - Cada historia cumple la **Definition of Done**: cumple sus RF y criterios
@@ -237,28 +223,28 @@ Los detalles técnicos (endpoints, estructura de carpetas, librerías) van en
   incorrecto, rechazo sin token o con token inválido, crear, editar y
   eliminar un producto, y el catálogo visto por un visitante.
 
-## 13. Preguntas para clarificar (fase 4)
+## 12. Preguntas para clarificar (fase 4)
 
 Las respuestas se propusieron el 1 dic 2026 a partir de la reunión del
 28 nov. **Están pendientes de aprobación de Carisa** (tarea SCRUM-43 en
 Jira). Cuando las apruebe, el estado cambia a "Resuelta" con la fecha, y
 cualquier cambio se refleja en los RF afectados.
 
-| # | Pregunta | Respuesta propuesta | RF / regla afectada | Estado |
+| # | Pregunta | Respuesta propuesta | RF afectado | Estado |
 |---|---|---|---|---|
 | C-01 | ¿Cómo se crean los administradores? | Con un script de datos iniciales (seed). No hay registro público. | RF-01, §4 | Propuesta · pendiente de aprobación |
 | C-02 | ¿Habrá usuarios con rol `cliente` en este Sprint? | El rol existe en los datos solo para probar RF-12. No hay pantallas para clientes. | RF-12 | Propuesta · pendiente de aprobación |
-| C-03 | ¿Las categorías y tallas de RN-04 y RN-05 son correctas? | Sí: Playeras, Sudaderas, Pantalones, Gorras, Accesorios; tallas XS, S, M, L, XL, XXL, Única. | RN-04, RN-05 | Propuesta · pendiente de aprobación |
-| C-04 | ¿Moneda y país? | Pesos mexicanos (MXN), México. | RN-02 | Propuesta · pendiente de aprobación |
+| C-03 | ¿Qué categorías y tallas se usan? | Sí: Playeras, Sudaderas, Pantalones, Gorras, Accesorios; tallas XS, S, M, L, XL, XXL, Única. | RF-09, RF-13 | Propuesta · pendiente de aprobación |
+| C-04 | ¿Moneda y país? | Pesos mexicanos (MXN), México. | RF-09 | Propuesta · pendiente de aprobación |
 | C-05 | ¿El producto lleva foto? | Opcional, como enlace (URL) a una imagen. No se suben archivos. | §5 Producto | Propuesta · pendiente de aprobación |
 | C-06 | ¿Eliminar borra o solo oculta? | Borra el producto de la base de datos, después de pedir confirmación. | RF-11 | Propuesta · pendiente de aprobación |
 | C-07 | ¿Hace falta búsqueda, filtros o paginación? | No en este Sprint. La lista muestra todo, del más reciente al más antiguo. | RF-07 | Propuesta · pendiente de aprobación |
-| C-08 | ¿La sesión dura 1 hora? | Sí. El token caduca a la hora, no se renueva solo; después hay que volver a iniciar sesión. | RF-02, RN-07 | Propuesta · pendiente de aprobación |
+| C-08 | ¿La sesión dura 1 hora? | Sí. El token caduca a la hora, no se renueva solo; después hay que volver a iniciar sesión. | RF-02, RF-05 | Propuesta · pendiente de aprobación |
 
-## 14. Historial de cambios
+## 13. Historial de cambios
 
 | Versión | Fecha | Cambio |
 |---|---|---|
 | v0.1 | 25 nov 2026 | Primer borrador (tienda completa con carrito y pagos). |
 | v0.2 | 27 nov 2026 | Recorte al alcance de la guía: login JWT + CRUD de productos, dos modelos. |
-| v0.3 | 1 dic 2026 | Se agregan C-06 a C-08 y respuestas propuestas a C-01..C-08; equipo y Jira actualizados. |
+| v0.3 | 1 dic 2026 | Se agregan C-06 a C-08 y respuestas propuestas a C-01..C-08; equipo y Jira actualizados. Se simplifica la spec y se renumeran las secciones. |

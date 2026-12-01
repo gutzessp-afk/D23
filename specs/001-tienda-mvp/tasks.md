@@ -50,7 +50,7 @@
 
 - [ ] **SCRUM-31** · Esqueleto del frontend: React + Vite, React Router y `services/api.js` · Jesús (con Gutz)
   - Hecho cuando: `npm run dev` muestra la página de inicio y las rutas responden.
-- [ ] **SCRUM-32** · Modelo `Product` con `createdBy → User` y validaciones RN-01..05 · Jesús (con Gutz)
+- [ ] **SCRUM-32** · Modelo `Product` con `createdBy → User` y validaciones de sus datos · Jesús (con Gutz)
   - Hecho cuando: no se puede guardar un producto con datos inválidos.
 - [ ] **SCRUM-33** · `GET /api/products` y `GET /api/products/:id` públicos · Jesús (con Gutz)
   - Hecho cuando: devuelven la lista y el detalle; id inexistente → 404.
@@ -82,7 +82,7 @@
 ## H7 · Documentar con SDD (SCRUM-22 · E1 · 5 pts · RNF-04 · 9 dic)
 
 - [ ] **SCRUM-43** · Revisar y aprobar las respuestas C-01..C-08 · Carisa
-  - Hecho cuando: Carisa responde en Jira y `spec.md` §13 cambia de "Propuesta" a "Aprobada" con fecha.
+  - Hecho cuando: Carisa responde en Jira y `spec.md` §12 cambia de "Propuesta" a "Aprobada" con fecha.
 - [ ] **SCRUM-44** · Revisar `constitution.md` y `AGENTS.md` · Carisa
   - Hecho cuando: ambos coinciden con el stack y la DoD reales.
 - [ ] **SCRUM-45** · `plan.md`: arquitectura, endpoints, JWT, modelos y decisiones · Gutz

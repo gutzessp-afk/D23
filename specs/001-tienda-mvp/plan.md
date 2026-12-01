@@ -33,14 +33,14 @@
 | `createdAt`, `updatedAt` | Date | automáticos (`timestamps`) |
 
 ### Product
-| Campo | Tipo | Reglas (spec §8) |
+| Campo | Tipo | Reglas |
 |---|---|---|
-| `name` | String | obligatorio, 2–80 caracteres (RN-01) |
+| `name` | String | obligatorio, 2–80 caracteres |
 | `description` | String | opcional |
-| `category` | String | `Playeras`, `Sudaderas`, `Pantalones`, `Gorras`, `Accesorios` (RN-04) |
-| `price` | Number | > 0, MXN, hasta 2 decimales (RN-02) |
-| `sizes` | [String] | al menos una de `XS, S, M, L, XL, XXL, Única` (RN-05) |
-| `stock` | Number | entero ≥ 0 (RN-03) |
+| `category` | String | `Playeras`, `Sudaderas`, `Pantalones`, `Gorras`, `Accesorios` |
+| `price` | Number | > 0, MXN, hasta 2 decimales |
+| `sizes` | [String] | al menos una de `XS, S, M, L, XL, XXL, Única` |
+| `stock` | Number | entero ≥ 0 |
 | `imageUrl` | String | opcional, URL (C-05) |
 | `createdBy` | ObjectId → `User` | obligatorio; el admin que lo creó |
 | `createdAt`, `updatedAt` | Date | automáticos |
@@ -172,7 +172,7 @@ Los archivos `.env` reales están en `.gitignore` (RNF-01).
 - **Casos obligatorios:** login correcto, incorrecto y con datos
   faltantes · sin token, token alterado y token vencido · crear válido,
   precio 0, campos vacíos · editar, eliminar, 404 · usuario no admin (403).
-- Cada RF queda ligado a al menos una prueba (spec §12).
+- Cada RF queda ligado a al menos una prueba (spec §11).
 
 ## 10. Riesgos
 

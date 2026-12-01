@@ -50,7 +50,7 @@ El MVP es una **tienda web** donde:
 | 1. Comprender | Este README, `spec.md` §1–4 y la épica SCRUM-5 en Jira |
 | 2. Scrum Planning | Jira: Sprint 0 (26 nov – 10 dic 2026), historias H1–H7 (SCRUM-16..22, 23 puntos), subtareas SCRUM-23..48, responsables, Sprint Goal y DoD (SCRUM-13). Evidencia: `docs/Sprint_Planning_Sprint0_D23.pdf` (SCRUM-12) |
 | 3. Especificar | `specs/001-tienda-mvp/spec.md`, `docs/constitution.md`, `AGENTS.md` |
-| 4. Clarificar | `spec.md` §13: C-01..C-08 con respuesta propuesta, pendiente de aprobación de Carisa (SCRUM-43) |
+| 4. Clarificar | `spec.md` §12: C-01..C-08 con respuesta propuesta, pendiente de aprobación de Carisa (SCRUM-43) |
 | 5. Plan técnico | `specs/001-tienda-mvp/plan.md` (SCRUM-45) |
 | 6. Descomponer | `specs/001-tienda-mvp/tasks.md` (SCRUM-46) |
 
