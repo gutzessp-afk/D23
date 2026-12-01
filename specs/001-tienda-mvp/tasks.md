@@ -16,6 +16,8 @@
 - [x] **SCRUM-11** · Diseño de pantallas en Google Stitch y logo de D23 (aprobado) · Gutz
 - [x] **SCRUM-12** · Sprint Planning del Sprint 0 (aprobado) · Gutz · 28 nov
 - [x] **SCRUM-13** · Definition of Done · Gutz · 28 nov
+- [ ] **SCRUM-49** · Reunión del equipo · todos · miércoles 2 dic, 6:00 PM
+- [ ] **SCRUM-50** · Reunión del equipo · todos · viernes 4 dic, 6:00 PM
 - [ ] **SCRUM-14** · Sprint Review: presentar la tienda funcionando · Gutz · 10 dic
 - [ ] **SCRUM-15** · Retrospectiva · Carisa · 10 dic
 
