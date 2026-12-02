@@ -64,6 +64,16 @@ El MVP es una **tienda web** donde:
 - [Primera reunión: inicio del proyecto y borrador](https://drive.google.com/file/d/1HU_V83hK2hWTPcSW3IpkZ7pl_uatJDmr/view?usp=sharing) (SCRUM-10)
 - [Reunión principal: Sprint Planning del Sprint 0](https://drive.google.com/file/d/1O-CRUrZ_5FgZoCJc29N6nI4uIkuMBXD5/view?usp=sharing) (SCRUM-12)
 
+### Reuniones del equipo (lunes, miércoles y viernes, 6:00 PM hora de México)
+
+| Día | Tarea en Jira |
+|---|---|
+| Miércoles 2 dic | SCRUM-49 |
+| Viernes 4 dic | SCRUM-50 |
+| Lunes 7 dic | SCRUM-51 |
+| Miércoles 9 dic | SCRUM-52 |
+| Jueves 10 dic | Presentación (SCRUM-14) y Retrospectiva (SCRUM-15) |
+
 ## 6. Equipo
 
 | Integrante | Rol | Responsabilidad |
