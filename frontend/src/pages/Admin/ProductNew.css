@@ -1,0 +1,332 @@
+
+/* SCRUM-38: Formulario administrativo D23 */
+
+/* Pantalla completa */
+#root:has(.product-new) {
+  width: 100%;
+  max-width: none;
+  border: none;
+  text-align: left;
+}
+
+body:has(.product-new) {
+  background: #0d0d0d;
+}
+
+/* Menú de navegación */
+#root:has(.product-new) > nav {
+  background: #101010;
+  color: #777777;
+  padding: 20px 16px;
+  border-bottom: 1px solid #303030;
+  text-align: center;
+  line-height: 2;
+}
+
+#root:has(.product-new) > nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  margin: 0 10px;
+  transition: color 0.2s;
+}
+
+#root:has(.product-new) > nav a:hover {
+  color: #00e5ff;
+}
+
+/* Contenedor principal */
+.product-new {
+  width: 100%;
+  min-height: 100vh;
+  background: #0d0d0d;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+  color-scheme: dark;
+  padding-bottom: 60px;
+}
+
+.product-new,
+.product-new * {
+  box-sizing: border-box;
+}
+
+/* Encabezado */
+.product-new .product-new-header {
+  background: linear-gradient(
+    135deg,
+    #101010,
+    #102629
+  );
+  border-bottom: 1px solid #303030;
+  padding: 45px 24px;
+  text-align: center;
+}
+
+.product-new .product-new-header span {
+  color: #00e5ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.product-new .product-new-header h1 {
+  color: #ffffff;
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  margin: 16px 0;
+  text-transform: uppercase;
+}
+
+.product-new .product-new-header p {
+  color: #b5b5b5;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Área del formulario */
+.product-new-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 24px;
+}
+
+/* Regresar al catálogo */
+.product-new .back-catalog {
+  display: inline-flex;
+  align-items: center;
+  color: #00e5ff;
+  background: #102629;
+  border: 1px solid #234247;
+  border-radius: 6px;
+  padding: 10px 16px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  transition: background 0.2s;
+}
+
+.product-new .back-catalog:hover {
+  background: #193a40;
+}
+
+/* Tarjeta del formulario */
+.product-new .product-form {
+  background: #181818;
+  border: 1px solid #303030;
+  border-top: 3px solid #00e5ff;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: left;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.product-new fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Campos */
+.product-new .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.product-new .form-field label,
+.product-new .form-field > span {
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Entradas de información */
+.product-new input:not([type="checkbox"]),
+.product-new select,
+.product-new textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 13px 15px;
+  border: 1px solid #383838;
+  border-radius: 7px;
+  background: #101010;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  transition: border-color 0.2s,
+              box-shadow 0.2s;
+}
+
+.product-new input:focus,
+.product-new select:focus,
+.product-new textarea:focus {
+  border-color: #00e5ff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+}
+
+.product-new input::placeholder,
+.product-new textarea::placeholder {
+  color: #929292;
+}
+
+.product-new textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.product-new select {
+  cursor: pointer;
+}
+
+/* Precio y existencias */
+.product-new .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Selector de tallas */
+.product-new .size-options {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.product-new .size-option {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 10px;
+  background: #101010;
+  border: 1px solid #383838;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.product-new .size-option:hover {
+  border-color: #00e5ff;
+}
+
+.product-new .size-option:has(input:checked) {
+  background: #102629;
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.product-new .size-option:has(input:checked) span {
+  color: #00e5ff;
+}
+
+.product-new .size-option input {
+  accent-color: #00e5ff;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Mensajes de error */
+.product-new .field-error {
+  display: block;
+  color: #ff8585;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.product-new .form-field:has(.field-error)
+input:not([type="checkbox"]),
+.product-new .form-field:has(.field-error) select,
+.product-new .form-field:has(.field-error) textarea {
+  border-color: #ff8585;
+}
+
+/* Botón de guardar */
+.product-new .save-product {
+  width: 100%;
+  min-height: 52px;
+  padding: 15px;
+  margin-top: 10px;
+  background: #00e5ff;
+  color: #101010;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s,
+              box-shadow 0.2s;
+}
+
+.product-new .save-product:hover:not(:disabled) {
+  background: #00b8d4;
+  box-shadow: 0 4px 20px rgba(0, 229, 255, 0.2);
+}
+
+.product-new .save-product:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.product-new button:focus-visible,
+.product-new a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Adaptación para tabletas */
+@media (max-width: 768px) {
+  .product-new .size-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .product-new .product-form {
+    padding: 24px;
+  }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  .product-new .product-new-header {
+    padding: 30px 16px;
+  }
+
+  .product-new-container {
+    padding: 24px 16px;
+  }
+
+  .product-new .product-form {
+    padding: 20px;
+  }
+
+  .product-new .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .product-new .size-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #root:has(.product-new) > nav a {
+    font-size: 13px;
+    margin: 0 5px;
+  }
+}

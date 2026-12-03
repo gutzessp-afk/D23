@@ -1,3 +1,4 @@
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function api(endpoint, options = {}) {
@@ -19,11 +20,16 @@ async function api(endpoint, options = {}) {
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
+    const data = await response.json().catch(() => ({}));
 
-    throw new Error(
-      error.message || `Error HTTP ${response.status}`
+    const error = new Error(
+      data.message || `Error HTTP ${response.status}`
     );
+
+    error.status = response.status;
+    error.field = data.field;
+
+    throw error;
   }
 
   if (response.status === 204) {
