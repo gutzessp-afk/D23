@@ -10,14 +10,13 @@ function App() {
     <>
       <nav>
         <Link to="/">Catálogo</Link> |{' '}
-        <Link to="/productos/1">Detalle del producto</Link> |{' '}
         <Link to="/login">Iniciar sesión</Link> |{' '}
         <Link to="/admin">Panel administrativo</Link>
       </nav>
 
       <Routes>
         <Route path="/" element={<Catalogo />} />
-        <Route path="/productos/:id" element={<DetalleProducto />} />
+        <Route path="/producto/:id" element={<DetalleProducto />} />
         <Route path="/login" element={<Login />} />
         <Route path="/admin" element={<PanelAdmin />} />
       </Routes>
