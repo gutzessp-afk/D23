@@ -8,25 +8,41 @@ import {
     deleteProduct
 } from '../controllers/productController.js';
 
-const router = Router();
-
-// Consultar todos los productos
-router.get('/', getProducts);
-
-// Consultar un producto por ID
-router.get('/:id', getProductById);
-
-// Protección temporal hasta integrar la autenticación
+// Bloqueo de seguridad mientras no exista autenticación
 const pendingAuth = (req, res) => {
     return res.status(503).json({
         message: 'Servicio temporalmente no disponible'
     });
 };
 
-// SCRUM-40: Actualizar un producto
-router.put('/:id', pendingAuth, updateProduct);
+// Configurar las rutas de productos
+export const createProductRouter = (
+    verifyToken = pendingAuth,
+    requireAdmin = pendingAuth
+) => {
+    const router = Router();
 
-// SCRUM-40: Eliminar un producto
-router.delete('/:id', pendingAuth, deleteProduct);
+    // Consultar todos los productos
+    router.get('/', getProducts);
 
-export default router;
+    // Consultar un producto por ID
+    router.get('/:id', getProductById);
+
+    // SCRUM-40: Actualizar producto
+    router.put('/:id',
+        verifyToken,
+        requireAdmin,
+        updateProduct
+    );
+
+    // SCRUM-40: Eliminar producto
+    router.delete('/:id',
+        verifyToken,
+        requireAdmin,
+        deleteProduct
+    );
+
+    return router;
+};
+
+export default createProductRouter();
