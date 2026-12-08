@@ -1,0 +1,322 @@
+/* ========================================
+   DISTRITO 23 - COLECCIONES EXCLUSIVAS
+======================================== */
+
+.collection-page {
+  background-color: #090909;
+}
+
+/* Cuadrícula de colecciones */
+
+.exclusive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 35px;
+}
+
+/* Tarjetas de colecciones */
+
+.exclusive-card {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  min-height: 380px;
+  padding: 30px;
+
+  background: #141414;
+  border: 1px solid #333333;
+  border-top: 3px solid #00dfd9;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.exclusive-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      0deg,
+      #080808 5%,
+      rgba(8, 8, 8, 0.65) 60%,
+      rgba(8, 8, 8, 0.15)
+    ),
+    url('../assets/logo-d23.jpeg') center / cover;
+
+  opacity: 0.45;
+}
+
+.exclusive-card:hover {
+  transform: translateY(-7px);
+  border-color: #00dfd9;
+  box-shadow: 0 8px 30px rgba(0, 223, 217, 0.12);
+}
+
+/* Diferencias entre colecciones */
+
+.exclusive-card.originals {
+  border-top-color: #00dfd9;
+}
+
+.exclusive-card.street {
+  border-top-color: #ffffff;
+}
+
+.exclusive-card.limited {
+  border-top-color: #00dfd9;
+}
+
+/* Colección seleccionada */
+
+.exclusive-card.collection-selected {
+  border-color: #00dfd9;
+
+  box-shadow:
+    0 0 25px rgba(0, 223, 217, 0.15),
+    inset 0 0 25px rgba(0, 223, 217, 0.04);
+}
+
+.exclusive-card.collection-selected::after {
+  content: "SELECCIONADA";
+
+  position: absolute;
+  top: 15px;
+  left: 15px;
+
+  padding: 7px 10px;
+  background: #00dfd9;
+  color: #080808;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Número decorativo */
+
+.exclusive-number {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+
+  color: rgba(0, 223, 217, 0.15);
+
+  font-family: Impact, sans-serif;
+  font-size: 115px;
+  font-style: italic;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+/* Información de la colección */
+
+.exclusive-info {
+  position: relative;
+  z-index: 1;
+}
+
+.exclusive-info .exclusive-label {
+  color: #00dfd9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.exclusive-info h2 {
+  color: #ffffff;
+
+  font-family: Impact, sans-serif;
+  font-size: clamp(25px, 3vw, 38px);
+  font-style: italic;
+
+  margin: 12px 0;
+}
+
+.exclusive-info p {
+  color: #b5b5b5;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Cantidad de productos */
+
+.exclusive-info .collection-product-count {
+  color: #00dfd9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 15px 0;
+}
+
+/* Botones de las colecciones */
+
+.exclusive-status {
+  display: inline-block;
+
+  width: 100%;
+  padding: 15px 18px;
+
+  background: transparent;
+  border: 1px solid #00dfd9;
+  color: #00dfd9;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.exclusive-status:hover,
+.collection-selected .exclusive-status {
+  background: #00dfd9;
+  color: #080808;
+}
+
+.exclusive-status:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Sección de prendas exclusivas */
+
+#colecciones,
+#prendas-exclusivas {
+  scroll-margin-top: 110px;
+}
+
+#prendas-exclusivas {
+  border-top: 1px solid #252525;
+}
+
+#prendas-exclusivas .catalog-title h2 {
+  color: #00dfd9;
+}
+
+/* ========================================
+   TARJETAS COMPARTIDAS DE INICIO
+======================================== */
+
+.home-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 35px;
+}
+
+.home-section-card {
+  padding: 40px;
+
+  background: linear-gradient(
+    135deg,
+    #191919,
+    #0d0d0d
+  );
+
+  border: 1px solid #303030;
+  border-left: 4px solid #00dfd9;
+}
+
+.home-section-card > span {
+  color: #00dfd9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.home-section-card h2 {
+  color: #ffffff;
+
+  font-family: Impact, sans-serif;
+  font-size: clamp(28px, 4vw, 45px);
+  font-style: italic;
+
+  margin: 15px 0;
+}
+
+.home-section-card p {
+  color: #b5b5b5;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.home-section-card .product-link {
+  display: inline-block;
+
+  padding: 14px 22px;
+
+  background: transparent;
+  border: 1px solid #00dfd9;
+  color: #00dfd9;
+
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.home-section-card .product-link:hover {
+  background: #00dfd9;
+  color: #080808;
+}
+
+a.catalog-explore {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* ========================================
+   DISEÑO RESPONSIVO
+======================================== */
+
+@media (max-width: 1000px) {
+  .exclusive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .exclusive-grid,
+  .home-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .exclusive-card {
+    min-height: 330px;
+    padding: 25px;
+  }
+
+  .home-section-card {
+    padding: 25px;
+  }
+
+  .exclusive-number {
+    font-size: 95px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exclusive-card,
+  .exclusive-status {
+    transition: none;
+  }
+}

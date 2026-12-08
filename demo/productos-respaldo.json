@@ -1,0 +1,386 @@
+[
+  {
+    "name": "Sudadera VØRNE Wolf",
+    "description": "Sudadera negra oversized con estampado de lobo futurista en blanco y turquesa.",
+    "category": "Sudaderas",
+    "price": 599.99,
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "stock": 10,
+    "imageUrl": "/products/catalog/vorne-wolf.png",
+    "_id": "997d465e5ab0bb3634d856b1",
+    "createdAt": "2026-12-03T21:02:26.879Z",
+    "collection": "catalog"
+  },
+  {
+    "_id": "507f1f77bcf86cd799439012",
+    "name": "Sudadera Dragon",
+    "category": "Sudaderas",
+    "price": 599.99,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 10,
+    "imageUrl": "/products/catalog/hoodie-dragon.png",
+    "description": "Sudadera urbana con estampado de dragón rojo.",
+    "collection": "catalog"
+  },
+  {
+    "_id": "507f1f77bcf86cd799439011",
+    "name": "Playera NEXORA Urban",
+    "category": "Playeras",
+    "price": 299,
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "stock": 5,
+    "imageUrl": "/products/catalog/nexora-white.png",
+    "description": "Playera oversized blanca con ilustraciones de arquitectura urbana y gráficos azules.",
+    "collection": "catalog"
+  },
+  {
+    "_id": "507f1f77bcf86cd799439013",
+    "name": "Gorra Urban Classic",
+    "category": "Gorras",
+    "price": 249,
+    "sizes": [
+      "Única"
+    ],
+    "stock": 8,
+    "imageUrl": "/products/catalog/urban-classic.png",
+    "description": "Gorra de estilo urbano y casual.",
+    "collection": "catalog"
+  },
+  {
+    "_id": "507f1f77bcf86cd799439014",
+    "name": "Pantalón Baggy Denim",
+    "category": "Pantalones",
+    "price": 799,
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "stock": 6,
+    "imageUrl": "/products/catalog/baggy-denim.png",
+    "description": "Pantalón de mezclilla con corte amplio y estilo urbano.",
+    "collection": "catalog"
+  },
+  {
+    "name": "Playera Tiger Blue",
+    "category": "Playeras",
+    "collection": "catalog",
+    "price": 349,
+    "stock": 15,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Playera azul oversized con estampado de tigre futurista en amarillo.",
+    "_id": "000000000000000000000001",
+    "imageUrl": "/products/catalog/tiger-blue.png",
+    "createdAt": "2026-12-08T02:44:11.225Z"
+  },
+  {
+    "name": "Playera Urban White",
+    "category": "Playeras",
+    "collection": "catalog",
+    "price": 329,
+    "stock": 12,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Playera clara con estampado artístico de estilo urbano.",
+    "_id": "000000000000000000000002",
+    "imageUrl": "/products/catalog/urban-white.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Sudadera KRAIV",
+    "category": "Sudaderas",
+    "collection": "catalog",
+    "price": 649,
+    "stock": 10,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Sudadera beige con estampados abstractos en negro y naranja.",
+    "_id": "000000000000000000000003",
+    "imageUrl": "/products/catalog/kraiv-beige.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Sudadera Urban Beige",
+    "category": "Sudaderas",
+    "collection": "catalog",
+    "price": 699,
+    "stock": 8,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Sudadera beige con ilustración de calavera y llamas naranjas.",
+    "_id": "000000000000000000000004",
+    "imageUrl": "/products/catalog/urban-beige.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Pantalón Cargo Olive",
+    "category": "Pantalones",
+    "collection": "catalog",
+    "price": 849,
+    "stock": 10,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Pantalón cargo verde militar con bolsillos de estilo urbano.",
+    "_id": "000000000000000000000005",
+    "imageUrl": "/products/catalog/cargo-olive.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Playera RAVOK Snake",
+    "category": "Playeras",
+    "collection": "catalog",
+    "price": 299,
+    "stock": 18,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Playera verde militar con estampado de serpiente y detalles rojos.",
+    "_id": "000000000000000000000006",
+    "imageUrl": "/products/catalog/ravok-snake.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Chaqueta Denim Japan",
+    "category": "Sudaderas",
+    "collection": "catalog",
+    "price": 799,
+    "stock": 9,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Chaqueta de mezclilla con bordados inspirados en el arte japonés.",
+    "_id": "000000000000000000000007",
+    "imageUrl": "/products/catalog/denim-jacket.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Sudadera Urban Crown D23",
+    "category": "Sudaderas",
+    "collection": "originals",
+    "price": 749,
+    "stock": 12,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Sudadera negra con corona, grafiti y detalles turquesa.",
+    "_id": "000000000000000000000008",
+    "imageUrl": "/products/originals/urban-crown.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Playera Graffiti 23",
+    "category": "Playeras",
+    "collection": "originals",
+    "price": 399,
+    "stock": 15,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Playera oversized con estampado artístico Distrito 23.",
+    "_id": "000000000000000000000009",
+    "imageUrl": "/products/originals/graffiti-23.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Chaqueta Distrito Black",
+    "category": "Sudaderas",
+    "collection": "originals",
+    "price": 1199,
+    "stock": 7,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Chaqueta urbana con bordados y parches personalizados.",
+    "_id": "00000000000000000000000a",
+    "imageUrl": "/products/originals/distrito-black.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Gorra Crown D23",
+    "category": "Gorras",
+    "collection": "originals",
+    "price": 349,
+    "stock": 10,
+    "sizes": [
+      "Única"
+    ],
+    "description": "Gorra negra con corona bordada y detalles turquesa.",
+    "_id": "00000000000000000000000b",
+    "imageUrl": "/products/originals/crown-cap.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Playera Dragon Street",
+    "category": "Playeras",
+    "collection": "street",
+    "price": 449,
+    "stock": 12,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Playera negra con estampado de dragón rojo.",
+    "_id": "00000000000000000000000c",
+    "imageUrl": "/products/street/dragon-street.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Sudadera Purple Flame",
+    "category": "Sudaderas",
+    "collection": "street",
+    "price": 799,
+    "stock": 9,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Sudadera urbana con estampado de llamas moradas.",
+    "_id": "00000000000000000000000d",
+    "imageUrl": "/products/street/purple-flame.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Pantalón Cargo Urban",
+    "category": "Pantalones",
+    "collection": "street",
+    "price": 899,
+    "stock": 10,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Pantalón cargo inspirado en la moda techwear.",
+    "_id": "00000000000000000000000e",
+    "imageUrl": "/products/street/cargo-urban.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Playera Dark Skull",
+    "category": "Playeras",
+    "collection": "street",
+    "price": 499,
+    "stock": 11,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Playera oversized con ilustración artística de calavera.",
+    "_id": "00000000000000000000000f",
+    "imageUrl": "/products/street/dark-skull.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Chaqueta Midnight",
+    "category": "Sudaderas",
+    "collection": "limited",
+    "price": 1299,
+    "stock": 5,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Chaqueta premium con bordados y detalles exclusivos.",
+    "_id": "000000000000000000000010",
+    "imageUrl": "/products/limited/midnight.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Sudadera Neon Dragon",
+    "category": "Sudaderas",
+    "collection": "limited",
+    "price": 999,
+    "stock": 6,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Sudadera negra con ilustración de dragón turquesa.",
+    "_id": "000000000000000000000011",
+    "imageUrl": "/products/limited/neon-dragon.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Playera Cyber Street",
+    "category": "Playeras",
+    "collection": "limited",
+    "price": 599,
+    "stock": 8,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Playera con ilustraciones futuristas de estilo cyberpunk.",
+    "_id": "000000000000000000000012",
+    "imageUrl": "/products/limited/cyber-street.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  },
+  {
+    "name": "Sudadera Black Edition",
+    "category": "Sudaderas",
+    "collection": "limited",
+    "price": 1099,
+    "stock": 4,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Sudadera premium negra con detalles gráficos dorados.",
+    "_id": "000000000000000000000013",
+    "imageUrl": "/products/limited/black-edition.png",
+    "createdAt": "2026-12-08T02:44:11.226Z"
+  }
+]

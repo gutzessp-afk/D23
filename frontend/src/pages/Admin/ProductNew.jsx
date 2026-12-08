@@ -1,4 +1,3 @@
-
 import { Link, useNavigate } from 'react-router-dom';
 import ProductForm from '../../components/ProductForm';
 import api from '../../services/api';
@@ -13,7 +12,7 @@ function ProductNew() {
       body: JSON.stringify(product)
     });
 
-    navigate('/');
+    navigate('/catalogo');
   }
 
   return (
@@ -32,7 +31,7 @@ function ProductNew() {
 
       <section className="product-new-container">
 
-        <Link to="/" className="back-catalog">
+        <Link to="/catalogo" className="back-catalog">
           ← Volver al catálogo
         </Link>
 

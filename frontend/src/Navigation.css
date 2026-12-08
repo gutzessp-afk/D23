@@ -1,0 +1,130 @@
+
+#root > .d23-navbar {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px 5%;
+  box-sizing: border-box;
+  background: #080808;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Logotipo original */
+
+#root > .d23-navbar .d23-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  margin: 0;
+}
+
+.d23-brand img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.d23-brand-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 5px;
+}
+
+.d23-brand-text strong {
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.d23-brand-text strong span {
+  color: #00dfd9;
+}
+
+.d23-brand-text small {
+  color: #a1a1a1;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* Navegación */
+
+.d23-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+#root > .d23-navbar .d23-nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0;
+  transition: color 0.2s;
+}
+
+#root > .d23-navbar .d23-nav-links a:hover {
+  color: #00dfd9;
+}
+
+/* Botón principal */
+
+#root > .d23-navbar .d23-nav-button {
+  background: #00dfd9;
+  color: #080808;
+  padding: 14px 22px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  margin: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#root > .d23-navbar .d23-nav-button:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.d23-navbar a:focus-visible {
+  outline: 2px solid #00dfd9;
+  outline-offset: 5px;
+}
+
+/* Diseño para celulares */
+
+@media (max-width: 768px) {
+  #root > .d23-navbar {
+    justify-content: center;
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .d23-brand img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .d23-nav-links {
+    gap: 24px;
+  }
+
+  #root > .d23-navbar .d23-nav-button {
+    text-align: center;
+  }
+}
