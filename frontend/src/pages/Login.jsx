@@ -1,27 +1,13 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 
 import fondo from '../assets/Distrito 23 Neon Streetwear Showroom.png'
 import logo from '../assets/logo-d23.jpeg'
+import { useAuth } from '../context/AuthContext.jsx'
 import './Login.css'
 
 // Formato básico de correo: texto@texto.dominio
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-/**
- * Envía las credenciales al servidor.
- * Por ahora simula la respuesta con un retraso de 1 segundo.
- * Devuelve { ok: true } si el login es correcto y { ok: false } si falla.
- */
-async function onSubmit(correo, contrasena) {
-  // TODO: conectar a POST /api/auth/login (lo hace Carisa)
-  // Cuerpo que espera el backend:
-  const credenciales = { email: correo, password: contrasena }
-
-  // Simulación: espera 1 segundo y acepta el login
-  await new Promise((resolve) => setTimeout(resolve, 1000))
-  return { ok: Boolean(credenciales.email && credenciales.password) }
-}
 
 /* ---------- Datos de la decoración ---------- */
 
@@ -116,6 +102,7 @@ function IconoAlerta() {
 }
 
 export default function Login() {
+  const { isAuthenticated, login } = useAuth()
   const navigate = useNavigate()
 
   // Estado del formulario
@@ -126,6 +113,11 @@ export default function Login() {
   // Cambia en cada error para repetir la animación "shake" aunque el texto sea igual
   const [errorId, setErrorId] = useState(0)
   const [cargando, setCargando] = useState(false)
+
+  // Si ya hay sesión, no tiene sentido mostrar el login
+  if (isAuthenticated) {
+    return <Navigate to="/admin" replace />
+  }
 
   function mostrarError(mensaje) {
     setError(mensaje)
@@ -159,14 +151,17 @@ export default function Login() {
     setCargando(true)
 
     try {
-      const respuesta = await onSubmit(correo.trim(), contrasena)
-      if (!respuesta.ok) {
-        throw new Error('Login fallido')
-      }
+      // POST /api/auth/login a través de AuthContext → services/api.js
+      await login(correo.trim(), contrasena)
       navigate('/admin', { replace: true })
-    } catch {
-      // Cualquier fallo del login muestra el mismo mensaje
-      mostrarError('Correo o contraseña incorrectos')
+    } catch (requestError) {
+      // 401 = credenciales inválidas: mensaje amigable para el usuario.
+      // Cualquier otro error muestra el mensaje del servidor.
+      if (requestError.status === 401) {
+        mostrarError('Correo o contraseña incorrectos')
+      } else {
+        mostrarError(requestError.message || 'Error del servidor')
+      }
     } finally {
       setCargando(false)
     }
