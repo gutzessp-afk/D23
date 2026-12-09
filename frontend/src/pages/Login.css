@@ -1,0 +1,760 @@
+/*
+ * Login "Distrito 23" — foto del showroom de fondo y tarjeta de vidrio
+ * a la izquierda. Las variables de diseño se redefinen solo dentro de
+ * .login-page, así el panel de administración conserva la paleta global.
+ */
+.login-page {
+  --bg: #0a0a0a;
+  --text: #ffffff;
+  --muted: #9a9a9a;
+  --accent: #2ee6d6;
+  --accent-dark: #1fc4b6;
+  --accent-contrast: #0a0a0a;
+  --danger: #ff4d4d;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+
+  /*
+   * El login ocupa toda la ventana por encima del layout general (#root,
+   * menú de navegación), así los estilos globales de la app no lo afectan.
+   */
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden auto;
+  text-align: left;
+  padding: 72px 24px 110px 8vw;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+/* Aislamiento de estilos globales */
+.login-page,
+.login-page *,
+.login-page *::before,
+.login-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Fondo y capa oscura ---------- */
+
+/* La imagen llega por style inline desde Login.jsx */
+.login-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: bg-zoom 1.5s ease-out both;
+}
+
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(10 10 10 / 92%) 0%,
+    rgb(10 10 10 / 60%) 45%,
+    rgb(10 10 10 / 25%) 100%
+  );
+}
+
+/* ---------- Tarjeta de vidrio ---------- */
+.login-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  max-width: 100%;
+  padding: 40px;
+  overflow: hidden;
+  border: 1px solid rgb(46 230 214 / 25%);
+  border-radius: 18px;
+  background: rgb(18 18 18 / 55%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 20px 60px rgb(0 0 0 / 60%),
+    0 0 40px rgb(46 230 214 / 12%);
+  animation: card-in 0.7s ease-out both;
+}
+
+/* Línea turquesa de 3px en el borde superior */
+.login-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  content: '';
+}
+
+.login-logo {
+  display: block;
+  align-self: center;
+  width: 90px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 25px rgb(46 230 214 / 45%);
+}
+
+.login-badge {
+  align-self: center;
+  margin-top: 22px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.login-title {
+  margin: 8px 0 8px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.login-subtitle {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------- Formulario ---------- */
+.login-form {
+  display: grid;
+  gap: 18px;
+}
+
+.login-field {
+  display: grid;
+  gap: 8px;
+}
+
+.login-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 160ms ease;
+}
+
+.login-field:focus-within .login-label {
+  color: var(--accent);
+}
+
+.login-input-wrap {
+  position: relative;
+}
+
+.login-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  display: flex;
+  color: var(--muted);
+  transform: translateY(-50%);
+  transition: color 160ms ease;
+  pointer-events: none;
+}
+
+.login-input-wrap:focus-within .login-icon {
+  color: var(--accent);
+}
+
+.login-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px 0 46px;
+  border: 1px solid #333333;
+  border-radius: 10px;
+  background: rgb(10 10 10 / 60%);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.login-input--password {
+  padding-right: 50px;
+}
+
+.login-input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.login-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(46 230 214 / 25%);
+}
+
+.login-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Botón del ojo */
+.login-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: flex;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 160ms ease;
+}
+
+.login-toggle:hover:not(:disabled),
+.login-toggle[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.login-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ---------- Error ---------- */
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid rgb(255 77 77 / 30%);
+  border-radius: 8px;
+  background: rgb(255 77 77 / 10%);
+  color: var(--danger);
+  font-size: 14px;
+  line-height: 1.4;
+  animation: shake 0.4s ease;
+}
+
+.login-error svg {
+  flex-shrink: 0;
+}
+
+/* ---------- Botón Entrar ---------- */
+.login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.login-arrow {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 20px;
+  transition: transform 180ms ease;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgb(46 230 214 / 25%);
+}
+
+.login-submit:hover:not(:disabled) .login-arrow {
+  transform: translateX(4px);
+}
+
+.login-submit:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.login-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.login-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Spinner negro mientras carga */
+.login-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgb(10 10 10 / 25%);
+  border-top-color: var(--accent-contrast);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---------- Enlace ---------- */
+.login-back {
+  align-self: center;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.login-back:hover,
+.login-back:focus-visible {
+  color: var(--accent);
+}
+
+.login-back:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ---------- Detalles de calle ---------- */
+.login-tag {
+  position: absolute;
+  z-index: 1;
+  right: 80px;
+  bottom: 48px;
+  margin: 0;
+  color: rgb(255 255 255 / 35%);
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.login-footer {
+  position: absolute;
+  z-index: 1;
+  bottom: 48px;
+  left: 50%;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* =====================================================================
+   DECORACIÓN (no tapa el logo de la pared, que queda al centro-derecha)
+   ===================================================================== */
+
+/* Todo lo decorativo ignora el mouse, salvo las redes sociales */
+.deco-frame,
+.deco-live,
+.deco-particles,
+.deco-chip,
+.deco-ticker {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- 1. Marco tipo visor ---------- */
+.deco-corner {
+  position: absolute;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-color: rgb(46 230 214 / 60%);
+  border-style: solid;
+  border-width: 0;
+}
+
+.deco-corner--tl {
+  top: 24px;
+  left: 24px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.deco-corner--tr {
+  top: 24px;
+  right: 24px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Las esquinas de abajo quedan justo encima de la cinta (32px) */
+.deco-corner--bl {
+  bottom: 56px;
+  left: 24px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.deco-corner--br {
+  right: 24px;
+  bottom: 56px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.deco-live {
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  right: 80px;
+  margin: 0;
+  color: rgb(255 255 255 / 80%);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.deco-live-dot {
+  color: var(--accent);
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+/* ---------- 2. Chips flotantes de vidrio ---------- */
+.deco-chip {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: 1px solid rgb(46 230 214 / 35%);
+  border-radius: 999px;
+  background: rgb(18 18 18 / 45%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Puntito turquesa a la izquierda */
+.deco-chip::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  content: '';
+}
+
+/* Arriba a la derecha, por encima del logo de la pared */
+.deco-chip--1 {
+  top: 96px;
+  right: 120px;
+  animation-delay: 0s;
+}
+
+/* A media altura, pegado al borde derecho (antes de las redes) */
+.deco-chip--2 {
+  top: 50%;
+  right: 84px;
+  margin-top: -110px;
+  animation-delay: 1.3s;
+}
+
+/* Abajo a la derecha, sobre el piso */
+.deco-chip--3 {
+  right: 120px;
+  bottom: 120px;
+  animation-delay: 2.6s;
+}
+
+/* ---------- 3. Redes sociales ---------- */
+.deco-social {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  transform: translateY(-50%);
+}
+
+/* Líneas verticales arriba y abajo de la columna */
+.deco-social::before,
+.deco-social::after {
+  width: 1px;
+  height: 56px;
+  content: '';
+  pointer-events: none;
+}
+
+.deco-social::before {
+  background: linear-gradient(to top, rgb(46 230 214 / 70%), transparent);
+}
+
+.deco-social::after {
+  background: linear-gradient(to bottom, rgb(46 230 214 / 70%), transparent);
+}
+
+.deco-social a {
+  display: flex;
+  padding: 4px;
+  border-radius: 6px;
+  color: rgb(255 255 255 / 70%);
+  transition: color 160ms ease, filter 160ms ease;
+}
+
+.deco-social a:hover,
+.deco-social a:focus-visible {
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px rgb(46 230 214 / 80%));
+}
+
+.deco-social a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 4. Cinta inferior en movimiento ---------- */
+.deco-ticker {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  overflow: hidden;
+  border-top: 1px solid rgb(46 230 214 / 30%);
+  background: rgb(10 10 10 / 60%);
+}
+
+.deco-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+
+.deco-ticker-group {
+  flex-shrink: 0;
+  padding-right: 0.5em;
+  color: #cfcfcf;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+.deco-ticker-star {
+  color: var(--accent);
+}
+
+/* ---------- 5. Partículas de luz ---------- */
+.deco-particles {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 32px;
+  width: 40%;
+  overflow: hidden;
+}
+
+/* Cada partícula recibe posición, tamaño, opacidad y tiempos desde el JSX */
+.deco-particles span {
+  position: absolute;
+  bottom: -10px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  opacity: 0;
+  animation: rise var(--dur) linear var(--delay) infinite;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  10%,
+  80% {
+    opacity: var(--o);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh);
+  }
+}
+
+@keyframes bg-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25%,
+  75% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pantallas medianas: el chip de media altura taparía el logo de la pared */
+@media (max-width: 1199px) {
+  .deco-chip--2 {
+    display: none;
+  }
+}
+
+/* Pantallas medianas: la frase sube y se centra para no chocar con el pie */
+@media (max-width: 1100px) {
+  .login-tag {
+    right: auto;
+    bottom: 70px;
+    left: 50%;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Tablet y celular (< 768px) ---------- */
+@media (max-width: 767px) {
+  .login-page {
+    justify-content: center;
+    padding: 32px 0 96px;
+  }
+
+  /* Capa oscura uniforme */
+  .login-overlay {
+    background: rgb(10 10 10 / 80%);
+  }
+
+  .login-card {
+    width: 92%;
+    max-width: 420px;
+    padding: 32px 22px;
+  }
+
+  .login-title {
+    font-size: 38px;
+  }
+
+  .login-tag {
+    display: none;
+  }
+
+  /* En celular solo queda la cinta inferior */
+  .deco-frame,
+  .deco-live,
+  .deco-chip,
+  .deco-social,
+  .deco-particles {
+    display: none;
+  }
+}
+
+/* Celulares angostos (360px): el título cabe en una línea */
+@media (max-width: 400px) {
+  .login-title {
+    font-size: 31px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Sin animaciones si el usuario lo pide */
+@media (prefers-reduced-motion: reduce) {
+  .login-page *,
+  .login-page *::before,
+  .login-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
