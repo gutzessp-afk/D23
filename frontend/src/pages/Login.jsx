@@ -102,14 +102,15 @@ function IconoAlerta() {
 }
 
 export default function Login() {
-  const { isAuthenticated, login } = useAuth()
+  const { isAuthenticated, login, sessionExpired } = useAuth()
   const navigate = useNavigate()
 
   // Estado del formulario
   const [correo, setCorreo] = useState('')
   const [contrasena, setContrasena] = useState('')
   const [mostrarContrasena, setMostrarContrasena] = useState(false)
-  const [error, setError] = useState('')
+  // RF-06: si la sesión venció, se avisa al volver al login
+  const [error, setError] = useState(sessionExpired ? 'Tu sesión expiró' : '')
   // Cambia en cada error para repetir la animación "shake" aunque el texto sea igual
   const [errorId, setErrorId] = useState(0)
   const [cargando, setCargando] = useState(false)

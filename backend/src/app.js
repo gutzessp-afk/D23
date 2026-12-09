@@ -1,30 +1,24 @@
 import cors from 'cors'
 import express from 'express'
 
-import adminRoutes from './routes/admin.routes.js'
+import { errorHandler, notFound } from './middleware/errorHandler.js'
+import { requireAdmin } from './middleware/requireAdmin.js'
+import { verifyToken } from './middleware/verifyToken.js'
 import authRoutes from './routes/auth.routes.js'
+import { createProductRouter } from './routes/product.routes.js'
 
 const app = express()
 
-// En desarrollo el frontend se sirve con Vite. Las peticiones normales pasan
-// por el proxy de Vite, pero CORS queda restringido al mismo origen.
-app.use(cors({ origin: 'http://localhost:5173' }))
+// En desarrollo el frontend se sirve con Vite (puerto 5173) y sus peticiones
+// a /api pasan por el proxy de Vite. CORS solo acepta ese origen.
+app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:5173' }))
 app.use(express.json())
 
 app.use('/api/auth', authRoutes)
-app.use('/api/admin', adminRoutes)
+// Listar y ver detalle son públicos; crear, editar y borrar piden token de admin
+app.use('/api/products', createProductRouter(verifyToken, requireAdmin))
 
-app.use((req, res) => {
-  res.status(404).json({ message: 'Ruta no encontrada' })
-})
-
-app.use((error, req, res, next) => {
-  if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
-    return res.status(400).json({ message: 'JSON inválido' })
-  }
-
-  console.error('Error no controlado:', error.message)
-  return res.status(500).json({ message: 'Error del servidor' })
-})
+app.use(notFound)
+app.use(errorHandler)
 
 export default app

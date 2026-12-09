@@ -13,11 +13,14 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => getStoredToken())
   const [user, setUser] = useState(() => getStoredUser())
+  // true cuando el servidor respondió 401 con una sesión abierta (token vencido)
+  const [sessionExpired, setSessionExpired] = useState(false)
 
   useEffect(() => {
     function handleUnauthorized() {
       setToken(null)
       setUser(null)
+      setSessionExpired(true)
     }
 
     window.addEventListener('auth:unauthorized', handleUnauthorized)
@@ -34,6 +37,7 @@ export function AuthProvider({ children }) {
     storeSession(data.token, data.user)
     setToken(data.token)
     setUser(data.user)
+    setSessionExpired(false)
 
     return data
   }
@@ -42,6 +46,7 @@ export function AuthProvider({ children }) {
     clearStoredSession()
     setToken(null)
     setUser(null)
+    setSessionExpired(false)
   }
 
   const value = useMemo(
@@ -49,15 +54,19 @@ export function AuthProvider({ children }) {
       token,
       user,
       isAuthenticated: Boolean(token),
+      isAdmin: user?.role === 'admin',
+      sessionExpired,
       login,
       logout,
     }),
-    [token, user],
+    [token, user, sessionExpired],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
+// El hook vive junto a su proveedor; es la forma de uso recomendada en el proyecto.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext)
 
