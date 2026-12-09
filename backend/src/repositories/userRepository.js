@@ -21,5 +21,5 @@ export async function authenticate(email, password) {
 
   if (!user || !passwordMatches) return null
 
-  return { id: user._id.toString(), email: user.email, role: user.role }
+  return { id: user._id.toString(), name: user.name, email: user.email, role: user.role }
 }

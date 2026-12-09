@@ -1,0 +1,69 @@
+.limited-sale-box {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px;
+  margin: 15px 0 22px;
+  background: linear-gradient(
+    135deg,
+    #291414,
+    #1d1010
+  );
+  border: 1px solid #e54545;
+  border-radius: 6px;
+}
+
+.detail-info .limited-sale-box h3 {
+  color: #ff5151;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin: 0 0 14px;
+}
+
+.limited-sale-box .limited-days {
+  color: #ff5151;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.limited-sale-box .limited-clock {
+  color: #e8e8e8;
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.limited-stock {
+  margin: 5px 0 20px;
+}
+
+.limited-stock p {
+  color: #ff5151;
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .limited-sale-box {
+    padding: 15px;
+  }
+
+  .detail-info .limited-sale-box h3 {
+    font-size: 14px;
+  }
+
+  .limited-sale-box .limited-days {
+    font-size: 20px;
+  }
+
+  .limited-sale-box .limited-clock {
+    font-size: 14px;
+  }
+
+  .limited-stock p {
+    font-size: 16px;
+  }
+}

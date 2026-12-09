@@ -90,7 +90,8 @@ D23/
 ├── README.md
 ├── AGENTS.md
 ├── backend/               ← API Express + MongoDB
-├── frontend/              ← React + Vite
+├── frontend/              ← React + Vite (fotos de prendas en public/products)
+├── documentacion-personal/ ← notas SDD personales de Jesús (la versión oficial está en specs/)
 ├── docs/
 │   ├── constitution.md
 │   └── Sprint_Planning_Sprint0_D23.pdf
@@ -103,7 +104,41 @@ D23/
 
 ## 8. Instalación
 
-_(se completa en SCRUM-47 cuando existan los esqueletos de backend y frontend)_
+Necesitas Node.js 22 o más nuevo y acceso a la base de MongoDB Atlas del equipo.
+
+**1. Backend** (terminal 1)
+
+```bash
+cd backend
+npm install
+cp .env.example .env      # en Windows: Copy-Item .env.example .env
+# Llena .env: MONGODB_URI, JWT_SECRET, ADMIN_EMAIL y ADMIN_PASSWORD
+npm run seed              # crea al administrador (solo la primera vez)
+npm run seed:products     # carga las 24 prendas de ejemplo (solo si la base está vacía)
+npm run dev               # API en http://localhost:3000
+```
+
+**2. Frontend** (terminal 2)
+
+```bash
+cd frontend
+npm install
+npm run dev               # tienda en http://localhost:5173
+```
+
+No hace falta `.env` en el frontend: Vite manda `/api` al puerto 3000.
+
+**3. Probar**
+
+| Qué | Dónde |
+|---|---|
+| Inicio, catálogo, colecciones y detalle (públicos) | http://localhost:5173 |
+| Iniciar sesión con el correo y contraseña de `ADMIN_EMAIL` / `ADMIN_PASSWORD` | http://localhost:5173/login |
+| Panel: ver, editar y eliminar prendas | http://localhost:5173/admin |
+| Agregar prenda | botón **+ Agregar prenda** |
+
+API: `POST /api/auth/login` · `GET /api/products` · `GET /api/products/:id` ·
+`POST`, `PUT /:id`, `DELETE /:id` en `/api/products` (requieren token de admin).
 
 ## 9. Visión futura (fuera de este curso)
 

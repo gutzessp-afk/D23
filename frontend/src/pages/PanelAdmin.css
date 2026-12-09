@@ -1,0 +1,384 @@
+/* DISTRITO 23 - PANEL ADMINISTRATIVO */
+
+#root:has(.d23-admin) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+body:has(.d23-admin) {
+  background: #080808;
+}
+
+.d23-admin {
+  --turquoise: #00d5d5;
+  width: 100%;
+  min-height: 100vh;
+  background: #080808;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+
+.d23-admin * {
+  box-sizing: border-box;
+}
+
+/* Portada administrativa */
+
+.admin-hero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  padding: 65px 6%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.96),
+      rgba(0, 20, 20, 0.85)
+    ),
+    url('../assets/logo-d23.jpeg') center / cover;
+  border-bottom: 4px solid var(--turquoise);
+}
+
+.admin-label {
+  color: var(--turquoise);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.admin-hero h1 {
+  color: #ffffff;
+  font-size: clamp(35px, 5vw, 75px);
+  font-weight: 1000;
+  font-style: italic;
+  line-height: 1.1;
+  margin: 20px 0;
+  letter-spacing: -2px;
+}
+
+.admin-hero h1 span {
+  display: block;
+  color: var(--turquoise);
+  text-shadow: 4px 4px #005050;
+}
+
+.admin-hero p {
+  color: #b5b5b5;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.admin-hero img {
+  width: 230px;
+  max-width: 100%;
+  border: 1px solid var(--turquoise);
+  transform: rotate(-3deg);
+  box-shadow: 8px 8px #005050;
+}
+
+/* Botón principal */
+
+.admin-add {
+  display: inline-block;
+  padding: 17px 25px;
+  background: var(--turquoise);
+  color: #080808;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 75%,
+    94% 100%,
+    0 100%
+  );
+  transition: background 0.2s;
+}
+
+.admin-add:hover {
+  background: #ffffff;
+  color: #080808;
+}
+
+/* Contenido */
+
+.admin-content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 45px 5%;
+}
+
+/* Estadísticas */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 55px;
+}
+
+.admin-stat {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  background: linear-gradient(135deg, #181818, #101010);
+  border: 1px solid #303030;
+  border-left: 4px solid var(--turquoise);
+}
+
+.admin-stat::after {
+  content: '23';
+  position: absolute;
+  right: 8px;
+  bottom: -20px;
+  font-size: 110px;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(0, 213, 213, 0.05);
+  pointer-events: none;
+}
+
+.admin-stat span {
+  color: var(--turquoise);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.admin-stat strong {
+  display: block;
+  font-size: 55px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 15px 0;
+}
+
+.admin-stat p {
+  color: #aaaaaa;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Encabezado del inventario */
+
+.admin-inventory-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.admin-inventory-title h2 {
+  color: #ffffff;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 900;
+  font-style: italic;
+  margin: 10px 0;
+}
+
+/* Tabla */
+
+.admin-table-container {
+  overflow-x: auto;
+  border: 1px solid #303030;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: collapse;
+  background: #121212;
+}
+
+.admin-table th {
+  padding: 20px;
+  background: #1c1c1c;
+  color: var(--turquoise);
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--turquoise);
+}
+
+.admin-table td {
+  padding: 18px;
+  color: #dddddd;
+  font-size: 14px;
+  border-bottom: 1px solid #292929;
+}
+
+.admin-table tbody tr:hover {
+  background: #172020;
+}
+
+.admin-product {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-product img,
+.admin-no-image {
+  width: 65px;
+  height: 75px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid #333333;
+}
+
+.admin-no-image {
+  display: grid;
+  place-items: center;
+  background: #202020;
+  color: var(--turquoise);
+  font-weight: 900;
+}
+
+/* Estados */
+
+.admin-available {
+  color: var(--turquoise);
+  background: rgba(0, 213, 213, 0.08);
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.admin-soldout {
+  color: #ff6666;
+  background: rgba(255, 0, 0, 0.08);
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* Botones secundarios */
+
+.admin-outline {
+  display: inline-block;
+  padding: 11px 15px;
+  color: var(--turquoise);
+  border: 1px solid var(--turquoise);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.admin-outline:hover {
+  background: var(--turquoise);
+  color: #080808;
+}
+
+.admin-outline:focus-visible,
+.admin-add:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-delete {
+  display: inline-block;
+  padding: 11px 15px;
+  background: transparent;
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+  font: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-delete:hover:not(:disabled) {
+  background: #ff6b6b;
+  color: #080808;
+}
+
+.admin-delete:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.admin-delete:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.admin-message {
+  padding: 40px;
+  background: #171717;
+  color: #b5b5b5;
+  border: 1px solid #303030;
+  text-align: center;
+}
+
+/* Pie de página */
+
+.admin-footer {
+  padding: 25px;
+  background: var(--turquoise);
+  color: #080808;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 900px) {
+  .admin-hero img {
+    width: 170px;
+  }
+
+  .admin-stats {
+    gap: 12px;
+  }
+
+  .admin-stat {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 35px 20px;
+  }
+
+  .admin-hero img {
+    align-self: center;
+    width: 180px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-content {
+    padding: 30px 16px;
+  }
+
+  .admin-stat strong {
+    font-size: 45px;
+  }
+}

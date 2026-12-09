@@ -1,0 +1,399 @@
+/* ========================================
+   DISTRITO 23 - DETALLES DEL PRODUCTO
+======================================== */
+
+.detail-page {
+  --detail-accent: #00dfd9;
+
+  width: 100%;
+  min-height: 100vh;
+  background: #080808;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+
+.detail-page * {
+  box-sizing: border-box;
+}
+
+/* Ancho general */
+
+#root:has(.detail-page) {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  border: none;
+}
+
+body:has(.detail-page) {
+  background: #080808;
+}
+
+/* Franja superior */
+
+.detail-banner {
+  padding: 18px 25px;
+  background: #00dfd9;
+  color: #080808;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-align: center;
+
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 18px,
+    rgba(0, 0, 0, 0.08) 18px,
+    rgba(0, 0, 0, 0.08) 20px
+  );
+}
+
+/* Contenedor principal */
+
+.detail-container {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 45px 5% 70px;
+}
+
+.detail-back {
+  display: inline-block;
+  color: #00dfd9;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 35px;
+}
+
+.detail-back:hover {
+  color: #ffffff;
+}
+
+/* Distribución */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: start;
+  gap: 55px;
+}
+
+/* ========================================
+   IMAGEN PRINCIPAL
+======================================== */
+
+.detail-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  background: #181818;
+  border: 1px solid #333333;
+  border-bottom: 4px solid #00dfd9;
+  overflow: hidden;
+}
+
+.detail-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+
+.detail-image:hover > img {
+  transform: scale(1.04);
+}
+
+/* Etiqueta sobre la fotografía */
+
+.detail-image-label {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  padding: 10px 15px;
+  background: #080808;
+  border-left: 3px solid #00dfd9;
+  color: #00dfd9;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* Esquina decorativa */
+
+.detail-image::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 65px;
+  height: 65px;
+  background: #00dfd9;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+}
+
+/* Productos sin fotografía */
+
+.detail-no-image {
+  width: 100%;
+  padding: 40px;
+  text-align: center;
+}
+
+.detail-no-image img {
+  width: 65%;
+  max-width: 280px;
+  opacity: 0.65;
+}
+
+.detail-no-image p {
+  color: #999999;
+  font-size: 14px;
+}
+
+/* ========================================
+   INFORMACIÓN DEL PRODUCTO
+======================================== */
+
+.detail-info {
+  position: relative;
+  min-width: 0;
+  padding: 25px 0;
+}
+
+.detail-category {
+  display: block;
+  color: #00dfd9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.detail-info h1 {
+  color: #ffffff;
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(36px, 5vw, 65px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  margin: 0 0 25px;
+}
+
+/* Precio */
+
+.detail-price {
+  color: #00dfd9;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 900;
+  margin: 0 0 25px;
+}
+
+.detail-price small {
+  color: #999999;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Descripción */
+
+.detail-description {
+  color: #b5b5b5;
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.detail-divider {
+  height: 1px;
+  background: #303030;
+  margin: 30px 0;
+}
+
+/* ========================================
+   TALLAS DISPONIBLES
+======================================== */
+
+.detail-info h3 {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.detail-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.detail-sizes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 55px;
+  min-height: 55px;
+  padding: 12px;
+  background: #171717;
+  border: 1px solid #00dfd9;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.detail-sizes p {
+  color: #999999;
+}
+
+/* ========================================
+   DISPONIBILIDAD
+======================================== */
+
+.detail-stock {
+  margin-bottom: 30px;
+}
+
+.detail-available,
+.detail-soldout {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.detail-available {
+  color: #00dfd9;
+}
+
+.detail-soldout {
+  color: #ff6262;
+}
+
+.detail-stock p {
+  color: #999999;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* ========================================
+   BOTÓN PRINCIPAL
+======================================== */
+
+.detail-button {
+  display: block;
+  padding: 18px 25px;
+  background: #00dfd9;
+  color: #080808;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 75%,
+    96% 100%,
+    0 100%
+  );
+
+  transition: background 0.25s, transform 0.25s;
+}
+
+.detail-button:hover {
+  background: #ffffff;
+  color: #080808;
+  transform: translateY(-3px);
+}
+
+.detail-signature {
+  color: #777777;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-top: 25px;
+}
+
+/* Mensajes de carga y errores */
+
+.detail-message {
+  padding: 70px 25px;
+  background: #171717;
+  border: 1px solid #303030;
+  border-left: 4px solid #00dfd9;
+  color: #b5b5b5;
+  text-align: center;
+}
+
+/* Pie de página */
+
+.detail-footer {
+  padding: 30px 20px;
+  background: #101010;
+  border-top: 3px solid #00dfd9;
+  color: #999999;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* Accesibilidad */
+
+.detail-page a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLETAS Y CELULARES
+======================================== */
+
+@media (max-width: 1000px) {
+  .detail-grid {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-container {
+    padding: 30px 20px 45px;
+  }
+
+  .detail-info {
+    padding: 10px 0;
+  }
+
+  .detail-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .detail-banner {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-page * {
+    transition: none;
+    animation: none;
+  }
+}

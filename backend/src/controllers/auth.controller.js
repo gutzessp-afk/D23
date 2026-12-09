@@ -21,13 +21,13 @@ export async function login(req, res) {
       return res.status(401).json({ message: 'Credenciales inválidas' })
     }
 
-    const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, {
+    const token = jwt.sign({ sub: user.id, role: user.role }, process.env.JWT_SECRET, {
       expiresIn: '1h',
     })
 
     return res.status(200).json({
       token,
-      user: { id: user.id, email: user.email },
+      user: { id: user.id, name: user.name, email: user.email, role: user.role },
     })
   } catch (error) {
     // No se registran credenciales ni detalles internos.
