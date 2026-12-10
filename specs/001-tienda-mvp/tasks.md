@@ -4,8 +4,8 @@
 > **Origen:** [`spec.md`](./spec.md) v0.3 y [`plan.md`](./plan.md) v1.0 ·
 > **Jira:** proyecto TEAM D23, clave `SCRUM`, Sprint 0 (26 nov – 10 dic 2026)
 >
-> Cada tarea se trabaja en la rama `feature/SCRUM-<número>` creada desde
-> `develop`. Solo se marca `[x]` cuando cumple la Definition of Done
+> Cada tarea se trabaja en la rama personal de su responsable (o en una rama
+> `fix/SCRUM-<número>`) y entra a `develop` por Pull Request. Solo se marca `[x]` cuando cumple la Definition of Done
 > (SCRUM-13): criterios de aceptación, PR revisado por otro compañero,
 > funciona en local y está en **Finalizado** en Jira.
 

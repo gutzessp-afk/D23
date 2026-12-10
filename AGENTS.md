@@ -29,7 +29,11 @@ por token JWT.
 
 ## Reglas
 - Antes de tocar código, lee `docs/constitution.md` y la spec activa.
-- Trabaja en una rama `feature/SCRUM-<número>` creada desde `develop`.
+- Trabaja en **tu rama personal** (`login-tadeo`, `jesus-alberto`,
+  `carisa-mendez`) o en una rama `fix/SCRUM-<número>` para un ajuste
+  puntual. Antes de empezar, trae lo último del equipo con
+  `git pull origin develop`.
+- Cada commit empieza con la clave de Jira: `SCRUM-<número>: qué hiciste`.
 - No añadas dependencias ni cambies los modelos sin actualizar antes
   `plan.md` (y la spec, si cambia el comportamiento).
 - No modifiques `specs/` salvo que la tarea lo pida.
@@ -37,7 +41,11 @@ por token JWT.
 
 ## Al terminar cualquier tarea
 1. Prueba en local que cumple los criterios de aceptación de su RF.
-2. Abre un Pull Request hacia `develop` con la clave `SCRUM-<número>` en el
-   título y pide revisión a otro compañero.
-3. Cuando lo aprueben, marca la tarea en `tasks.md` y muévela a
-   **Finalizado** en Jira.
+2. Sube tu rama y abre un Pull Request hacia `develop` con la clave
+   `SCRUM-<número>` en el título; pide revisión a otro compañero.
+3. En la tarea de Jira deja la evidencia: qué hiciste, capturas, enlace al
+   commit y al Pull Request.
+4. Cuando el PR esté aprobado y unido, marca la tarea en `tasks.md` y
+   muévela a **Finalizado** en Jira.
+5. `develop` se une a `main` solo cuando todo el equipo comprobó que
+   funciona.

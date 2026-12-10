@@ -1,7 +1,7 @@
 # Constitución — D23, tienda de ropa urbana
 
 Principios innegociables. Toda spec, plan y tarea debe cumplirlos.
-Versión 1.0 · 1 dic 2026.
+Versión 1.1 · 10 dic 2026 (v1.0 · 1 dic 2026; v1.1 actualiza el flujo de ramas al que usó el equipo y agrega la evidencia en Jira a la Definition of Done).
 
 1. **La spec manda.** Ningún comportamiento se implementa si no está en la
    spec activa (`specs/001-tienda-mvp/spec.md`). Si falta una decisión, se
@@ -25,15 +25,19 @@ Versión 1.0 · 1 dic 2026.
 7. **Precios en pesos mexicanos (MXN)** con hasta 2 decimales.
 8. **Mobile first.** Toda pantalla se diseña primero para el celular,
    siguiendo el diseño aprobado en Google Stitch.
-9. **Flujo de trabajo en Git.** `main` (estable) ← `develop` (integración)
-   ← `feature/SCRUM-<número>` (una rama por tarea de Jira). Nadie sube
-   directo a `main` ni a `develop`; todo entra por Pull Request revisado por
-   otro compañero.
+9. **Flujo de trabajo en Git** (indicación del profesor). Cada integrante
+   trabaja en su rama personal (`login-tadeo`, `jesus-alberto`,
+   `carisa-mendez`) o en una rama `fix/SCRUM-<número>` para un ajuste
+   puntual → Pull Request a `develop` (integración), revisado por otro
+   compañero → `develop` se une a `main` (estable) cuando todo funciona.
+   Nadie sube directo a `main` ni a `develop`. Cada commit y PR empieza con
+   la clave de Jira (`SCRUM-<número>`).
 10. **Definition of Done** (Jira SCRUM-13). Una tarea está terminada solo
     cuando:
     - cumple sus criterios de aceptación (los RF de la spec),
     - el código está en GitHub y otro compañero revisó su Pull Request,
     - funciona en local,
+    - su evidencia (capturas, enlace al commit y al PR) está en Jira,
     - está movida a **Finalizado** en Jira.
 11. **Trazabilidad.** Cada requisito se liga a una historia de Jira, una
     tarea de `tasks.md`, un commit o PR y una prueba.
