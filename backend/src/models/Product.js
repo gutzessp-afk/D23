@@ -45,18 +45,24 @@ const productSchema = new mongoose.Schema({
     price: {
         type: Number,
         required: [true, 'El precio es obligatorio'],
-        validate: {
-            validator: (value) =>
-                Number.isFinite(value) &&
-                value > 0 &&
-                Number(value.toFixed(2)) === value,
-            message: 'El precio debe ser mayor a 0 y tener máximo 2 decimales'
-        }
+        // RF-13: texto exacto de la spec; "abc" también es un precio inválido (§10)
+        cast: 'El precio debe ser mayor que 0',
+        validate: [
+            {
+                validator: (value) => Number.isFinite(value) && value > 0,
+                message: 'El precio debe ser mayor que 0'
+            },
+            {
+                validator: (value) => Number(value.toFixed(2)) === value,
+                message: 'El precio puede tener máximo 2 decimales'
+            }
+        ]
     },
 
     sizes: {
         type: [{
             type: String,
+            cast: 'La talla no es válida',
             enum: {
                 values: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Única'],
                 message: 'La talla no es válida'
@@ -72,6 +78,7 @@ const productSchema = new mongoose.Schema({
     stock: {
         type: Number,
         required: [true, 'El stock es obligatorio'],
+        cast: 'El stock debe ser un número entero',
         min: [0, 'El stock no puede ser negativo'],
         validate: {
             validator: Number.isInteger,

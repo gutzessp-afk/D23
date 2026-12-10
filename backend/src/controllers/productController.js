@@ -36,12 +36,17 @@ function toPublic(product) {
     return result;
 }
 
-// Respuesta 400 con el primer campo inválido (RF-13)
+// Respuesta 400 con el primer campo inválido (RF-13).
+// "sizes.0" se reporta como "sizes" (el campo del formulario) y un error de
+// conversión sin mensaje propio no muestra el texto interno de Mongoose (RNF-02).
 function validationError(res, error) {
-    const field = Object.keys(error.errors)[0];
+    const path = Object.keys(error.errors)[0];
+    const detail = error.errors[path];
+    const field = path.split('.')[0];
+    const isRawCast = detail.name === 'CastError' && detail.message.startsWith('Cast to');
 
     return res.status(400).json({
-        message: error.errors[field].message,
+        message: isRawCast ? 'El valor de este campo no es válido' : detail.message,
         field
     });
 }
