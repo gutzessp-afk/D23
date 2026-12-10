@@ -1,7 +1,7 @@
 # Plan técnico — Spec 001 · MVP de la tienda D23
 
-> **Fase SDD:** 5. Plan técnico · **Versión:** v1.1 (9 dic 2026: se unió el trabajo de Jesús con el login; se agregó `collectionId`, rutas reales, puerto 3000 y eslint)
-> **Spec de origen:** [`spec.md`](./spec.md) v0.3 · **Jira:** SCRUM-45 (H7)
+> **Fase SDD:** 5. Plan técnico · **Versión:** v1.2 (10 dic 2026: notas del QA: excepción de nombres de páginas, mensajes de error, CORS y dependencias de desarrollo)
+> **Spec de origen:** [`spec.md`](./spec.md) v0.4 · **Jira:** SCRUM-45 (H7)
 > Este documento dice **cómo** se construye lo que pide la spec. Si algo de
 > aquí contradice a la spec, manda la spec y este plan se corrige.
 
@@ -61,6 +61,12 @@
 | DELETE | `/api/products/:id` | `verifyToken` + `requireAdmin` | 200 eliminado · 401 · 403 · 404 | RF-11, RF-12 |
 
 Formato de error único: `{ "message": "texto para el usuario", "field": "campo opcional" }`.
+
+Mensajes elegidos en el QA (10 dic) donde la spec no fija el texto:
+login "El correo es obligatorio", "La contraseña es obligatoria", "El correo
+y la contraseña son obligatorios"; precio "El precio debe ser mayor que 0" y
+"El precio puede tener máximo 2 decimales"; genérico "El valor de este campo
+no es válido".
 Nunca se envían trazas ni detalles internos (RNF-02).
 
 ## 4. Flujo de autenticación (JWT)
@@ -121,6 +127,11 @@ D23/
 panel (lista, editar y eliminar) · `/admin/productos/nuevo` ·
 `/admin/productos/:id/editar` (las de admin van dentro de `PrivateRoute`).
 
+**Excepción a la Constitución 12:** los nombres de las páginas (`Inicio`,
+`Catalogo`, `Coleccion`, `DetalleColeccion`, `DetalleProducto`, `PanelAdmin`)
+se dejan en español porque coinciden con las rutas que ve el usuario. El resto
+del código usa inglés.
+
 ## 6. Librerías (justificadas)
 
 | Paquete | Dónde | Para qué |
@@ -134,6 +145,9 @@ panel (lista, editar y eliminar) · `/admin/productos/nuevo` ·
 | react, react-dom, vite | frontend | pantallas y servidor de desarrollo |
 | react-router-dom | frontend | navegación entre pantallas |
 | eslint (+ plugins de React) | frontend, solo desarrollo | revisar el código con `npm run lint` |
+| @vitejs/plugin-react | frontend, solo desarrollo | Vite con React |
+| @types/react, @types/react-dom | frontend, solo desarrollo | ayuda del editor |
+| globals | frontend, solo desarrollo | configuración de eslint |
 
 No se agrega ninguna otra dependencia sin actualizar antes este plan.
 
@@ -155,6 +169,9 @@ puerto 3000 con su proxy, así que no hace falta configurar nada.
 # VITE_API_URL=http://localhost:3000/api
 ```
 Los archivos `.env` reales están en `.gitignore` (RNF-01).
+
+CORS solo permite `CORS_ORIGIN`; el navegador bloquea cualquier otro origen
+(verificado en QA, API-21).
 
 ## 8. Decisiones técnicas
 

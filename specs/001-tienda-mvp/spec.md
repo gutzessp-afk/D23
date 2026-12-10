@@ -1,6 +1,6 @@
 # Spec 001 — MVP de la tienda D23
 
-> **Estado:** v0.3 (respuestas de clarificación propuestas, pendientes de aprobación) · **Sprint:** Sprint 0, 26 nov – 10 dic 2026
+> **Estado:** v0.4 (respuestas de clarificación propuestas, pendientes de aprobación de Areli) · **Sprint:** Sprint 0, 26 nov – 10 dic 2026
 > **Equipo:** Team D23 (Gutz, Jesús, Carisa, Areli) · **Jira:** proyecto TEAM D23 (clave SCRUM)
 > **Fase SDD:** 3. Especificar (y 4. Clarificar, ver sección final)
 
@@ -36,6 +36,11 @@ Dar a D23 una tienda web donde:
 - Protección de las operaciones privadas.
 - Catálogo público: lista y detalle de productos.
 - Gestión de productos (crear, editar, eliminar) solo para el administrador.
+- Mejoras visuales del diseño aprobado (SCRUM-11), solo de presentación y
+  sin reglas de negocio nuevas: página de Inicio; secciones de Colección
+  (Catálogo habitual, D23 Originals, Street Edition, Limited Drop) para
+  agrupar prendas; contador visual en Limited Drop; aviso "¡Solo quedan N
+  unidades!" cuando el stock es bajo (RF-14).
 
 **Fuera del alcance (este Sprint)**
 
@@ -51,7 +56,7 @@ Dar a D23 una tienda web donde:
 | Entidad | Datos | Reglas |
 |---|---|---|
 | **Usuario** | nombre, correo, contraseña, rol | El correo es único. El rol es `admin` o `cliente`. La contraseña nunca se guarda tal cual. |
-| **Producto** | nombre, descripción, categoría, precio, tallas, stock, creado por | Los datos inválidos se rechazan (RF-13). "Creado por" apunta al Usuario administrador que lo dio de alta. |
+| **Producto** | nombre, descripción, categoría, colección, precio, tallas, stock, imagen, creado por | Los datos inválidos se rechazan (RF-13). "Creado por" apunta al Usuario administrador que lo dio de alta. La colección es catálogo habitual (por defecto), Originals, Street Edition o Limited Drop. |
 
 **Relación:** un Usuario administrador crea muchos Productos; cada Producto
 tiene exactamente un Usuario que lo creó.
@@ -174,6 +179,14 @@ antes de guardar.
 - **Dado** un stock negativo o con decimales, o una categoría o talla fuera
   de la lista permitida, **entonces** no guarda e indica el campo con error.
 
+### Mejoras visuales (diseño aprobado)
+
+**RF-14 — Colecciones (visual).** Las prendas se agrupan en colecciones.
+- **Dado** que un producto pertenece a una colección, **cuando** un visitante
+  abre esa colección, **entonces** ve solo las prendas de esa colección.
+- El contador de Limited Drop y el aviso de pocas unidades son solo
+  visuales: no impiden comprar ni cambian datos.
+
 ## 8. Requisitos no funcionales
 
 - **RNF-01 Seguridad:** las contraseñas se guardan cifradas; las claves y
@@ -226,7 +239,7 @@ Los detalles técnicos (endpoints, estructura de carpetas, librerías) van en
 ## 12. Preguntas para clarificar (fase 4)
 
 Las respuestas se propusieron el 1 dic 2026 a partir de la reunión del
-28 nov. **Están pendientes de aprobación de Carisa** (tarea SCRUM-43 en
+28 nov. **Están pendientes de aprobación de Areli** (Product Owner, tarea SCRUM-43 en
 Jira). Cuando las apruebe, el estado cambia a "Resuelta" con la fecha, y
 cualquier cambio se refleja en los RF afectados.
 
@@ -248,3 +261,4 @@ cualquier cambio se refleja en los RF afectados.
 | v0.1 | 25 nov 2026 | Primer borrador (tienda completa con carrito y pagos). |
 | v0.2 | 27 nov 2026 | Recorte al alcance de la guía: login JWT + CRUD de productos, dos modelos. |
 | v0.3 | 1 dic 2026 | Se agregan C-06 a C-08 y respuestas propuestas a C-01..C-08; equipo y Jira actualizados. Se simplifica la spec y se renumeran las secciones. |
+| v0.4 | 10 dic 2026 | Se agregan las mejoras visuales (§4, §5, RF-14) tras el QA; el aprobador de C-01..C-08 pasa a Areli. |

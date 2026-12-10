@@ -83,8 +83,8 @@
 
 ## H7 · Documentar con SDD (SCRUM-22 · E1 · 5 pts · RNF-04 · 9 dic)
 
-- [ ] **SCRUM-43** · Revisar y aprobar las respuestas C-01..C-08 · Carisa
-  - Hecho cuando: Carisa responde en Jira y `spec.md` §12 cambia de "Propuesta" a "Aprobada" con fecha.
+- [ ] **SCRUM-43** · Revisar y aprobar las respuestas C-01..C-08 · Areli (desde el 3 dic)
+  - Hecho cuando: Areli responde en Jira y `spec.md` §12 cambia de "Propuesta" a "Aprobada" con fecha.
 - [ ] **SCRUM-44** · Revisar `constitution.md` y `AGENTS.md` · Carisa
   - Hecho cuando: ambos coinciden con el stack y la DoD reales.
 - [ ] **SCRUM-45** · `plan.md`: arquitectura, endpoints, JWT, modelos y decisiones · Gutz
@@ -106,3 +106,4 @@
 | RF-07, RF-08 | SCRUM-32, 33, 34, 35, 36 |
 | RF-09, RF-13 | SCRUM-37, 38, 39 |
 | RF-10..RF-12 | SCRUM-27, 40, 41, 42 |
+| RF-14 | SCRUM-34, 35, 56, 57 |
