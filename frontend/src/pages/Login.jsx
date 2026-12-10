@@ -38,31 +38,8 @@ const PARTICLES = [
 
 /* ---------- Iconos SVG en línea (sin librerías) ---------- */
 
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
 
-function TikTokIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-      <path d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.3a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7V3h3Z" />
-    </svg>
-  )
-}
 
-function FacebookIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-      <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3Z" />
-    </svg>
-  )
-}
 
 function MailIcon() {
   return (
@@ -324,19 +301,6 @@ export default function Login() {
           {text}
         </span>
       ))}
-
-      {/* Redes sociales (únicos elementos decorativos interactivos) */}
-      <nav className="deco-social" aria-label="Redes sociales">
-        <a href="#" aria-label="Instagram de Distrito 23">
-          <InstagramIcon />
-        </a>
-        <a href="#" aria-label="TikTok de Distrito 23">
-          <TikTokIcon />
-        </a>
-        <a href="#" aria-label="Facebook de Distrito 23">
-          <FacebookIcon />
-        </a>
-      </nav>
 
       {/* Detalles de calle, justo encima de la cinta */}
       <p className="login-tag" aria-hidden="true">
