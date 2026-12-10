@@ -9,8 +9,8 @@ const { MONGODB_URI, ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env
 
 try {
   await mongoose.connect(MONGODB_URI)
-  const existe = await User.findOne({ email: ADMIN_EMAIL.toLowerCase().trim() })
-  if (existe) {
+  const existingAdmin = await User.findOne({ email: ADMIN_EMAIL.toLowerCase().trim() })
+  if (existingAdmin) {
     console.log('El administrador ya existe')
   } else {
     await User.create({ name: ADMIN_NAME || 'Administrador D23', email: ADMIN_EMAIL, password: ADMIN_PASSWORD, role: 'admin' })

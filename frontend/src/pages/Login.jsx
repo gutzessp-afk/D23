@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
-import fondo from '../assets/Distrito 23 Neon Streetwear Showroom.png'
+import background from '../assets/Distrito 23 Neon Streetwear Showroom.png'
 import logo from '../assets/logo-d23.jpeg'
 import { useAuth } from '../context/AuthContext.jsx'
 import './Login.css'
@@ -19,7 +19,7 @@ const CHIPS = [
 ]
 
 // Frases de la cinta inferior (se separan con ✦ turquesa)
-const FRASES_CINTA = [
+const TICKER_PHRASES = [
   'Distrito 23',
   'Streetwear',
   'Viste la calle',
@@ -28,7 +28,7 @@ const FRASES_CINTA = [
 ]
 
 // Partículas de luz: posición horizontal, tamaño, opacidad, duración y retraso
-const PARTICULAS = [
+const PARTICLES = [
   [4, 2, 0.35, 14, 0], [12, 3, 0.25, 18, 3], [20, 2, 0.45, 12, 6],
   [28, 3, 0.3, 16, 1.5], [36, 2, 0.5, 20, 8], [44, 2, 0.2, 13, 4.5],
   [52, 3, 0.4, 17, 10], [60, 2, 0.3, 15, 2], [68, 3, 0.45, 19, 7],
@@ -38,7 +38,7 @@ const PARTICULAS = [
 
 /* ---------- Iconos SVG en línea (sin librerías) ---------- */
 
-function IconoInstagram() {
+function InstagramIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -48,7 +48,7 @@ function IconoInstagram() {
   )
 }
 
-function IconoTikTok() {
+function TikTokIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
       <path d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.3a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7V3h3Z" />
@@ -56,7 +56,7 @@ function IconoTikTok() {
   )
 }
 
-function IconoFacebook() {
+function FacebookIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
       <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3Z" />
@@ -64,7 +64,7 @@ function IconoFacebook() {
   )
 }
 
-function IconoCorreo() {
+function MailIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -73,7 +73,7 @@ function IconoCorreo() {
   )
 }
 
-function IconoCandado() {
+function LockIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="4" y="11" width="16" height="10" rx="2" />
@@ -82,17 +82,17 @@ function IconoCandado() {
   )
 }
 
-function IconoOjo({ tachado }) {
+function EyeIcon({ crossed }) {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
       <circle cx="12" cy="12" r="3" />
-      {tachado ? <path d="M4 4l16 16" /> : null}
+      {crossed ? <path d="M4 4l16 16" /> : null}
     </svg>
   )
 }
 
-function IconoAlerta() {
+function AlertIcon() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="10" />
@@ -106,42 +106,42 @@ export default function Login() {
   const navigate = useNavigate()
 
   // Estado del formulario
-  const [correo, setCorreo] = useState('')
-  const [contrasena, setContrasena] = useState('')
-  const [mostrarContrasena, setMostrarContrasena] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   // RF-06: si la sesión venció, se avisa al volver al login
   const [error, setError] = useState(sessionExpired ? 'Tu sesión expiró' : '')
   // Cambia en cada error para repetir la animación "shake" aunque el texto sea igual
   const [errorId, setErrorId] = useState(0)
-  const [cargando, setCargando] = useState(false)
+  const [loading, setLoading] = useState(false)
 
   // Si ya hay sesión, no tiene sentido mostrar el login
   if (isAuthenticated) {
     return <Navigate to="/admin" replace />
   }
 
-  function mostrarError(mensaje) {
-    setError(mensaje)
+  function showError(message) {
+    setError(message)
     setErrorId((id) => id + 1)
   }
 
   // Valida en el cliente antes de llamar al servidor.
   // Devuelve el mensaje de error o una cadena vacía si todo está bien.
-  function validar() {
+  function validate() {
     // RF-01: se indica qué dato falta
-    if (!correo.trim() && !contrasena) {
+    if (!email.trim() && !password) {
       return 'Ingresa tu correo y tu contraseña'
     }
 
-    if (!correo.trim()) {
+    if (!email.trim()) {
       return 'Ingresa tu correo'
     }
 
-    if (!contrasena) {
+    if (!password) {
       return 'Ingresa tu contraseña'
     }
 
-    if (!EMAIL_PATTERN.test(correo.trim())) {
+    if (!EMAIL_PATTERN.test(email.trim())) {
       return 'Correo no válido'
     }
 
@@ -151,29 +151,29 @@ export default function Login() {
   async function handleSubmit(event) {
     event.preventDefault()
 
-    const errorValidacion = validar()
-    if (errorValidacion) {
-      mostrarError(errorValidacion)
+    const validationError = validate()
+    if (validationError) {
+      showError(validationError)
       return
     }
 
     setError('')
-    setCargando(true)
+    setLoading(true)
 
     try {
       // POST /api/auth/login a través de AuthContext → services/api.js
-      await login(correo.trim(), contrasena)
+      await login(email.trim(), password)
       navigate('/admin', { replace: true })
     } catch (requestError) {
       // 401 = credenciales inválidas: mensaje amigable para el usuario.
       // Cualquier otro error muestra el mensaje del servidor.
       if (requestError.status === 401) {
-        mostrarError('Correo o contraseña incorrectos')
+        showError('Correo o contraseña incorrectos')
       } else {
-        mostrarError(requestError.message || 'Error del servidor')
+        showError(requestError.message || 'Error del servidor')
       }
     } finally {
-      setCargando(false)
+      setLoading(false)
     }
   }
 
@@ -182,7 +182,7 @@ export default function Login() {
       {/* Foto de la tienda como fondo (capa propia para poder animar el zoom) */}
       <div
         className="login-bg"
-        style={{ backgroundImage: `url(${fondo})` }}
+        style={{ backgroundImage: `url(${background})` }}
         role="img"
         aria-label="Showroom de Distrito 23 con el logo iluminado en la pared"
       />
@@ -204,56 +204,56 @@ export default function Login() {
         {/* noValidate: usamos nuestras propias validaciones y mensajes */}
         <form className="login-form" onSubmit={handleSubmit} noValidate>
           <div className="login-field">
-            <label className="login-label" htmlFor="correo">
+            <label className="login-label" htmlFor="email">
               Correo
             </label>
             <div className="login-input-wrap">
               <span className="login-icon">
-                <IconoCorreo />
+                <MailIcon />
               </span>
               <input
-                id="correo"
+                id="email"
                 className="login-input"
                 type="email"
                 name="email"
                 placeholder="correo@d23.com"
                 autoComplete="off"
-                value={correo}
-                onChange={(event) => setCorreo(event.target.value)}
-                disabled={cargando}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                disabled={loading}
               />
             </div>
           </div>
 
           <div className="login-field">
-            <label className="login-label" htmlFor="contrasena">
+            <label className="login-label" htmlFor="password">
               Contraseña
             </label>
             <div className="login-input-wrap">
               <span className="login-icon">
-                <IconoCandado />
+                <LockIcon />
               </span>
               <input
-                id="contrasena"
+                id="password"
                 className="login-input login-input--password"
-                type={mostrarContrasena ? 'text' : 'password'}
+                type={showPassword ? 'text' : 'password'}
                 name="password"
                 placeholder="Tu contraseña"
                 autoComplete="current-password"
-                value={contrasena}
-                onChange={(event) => setContrasena(event.target.value)}
-                disabled={cargando}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                disabled={loading}
               />
               {/* Botón de ojo para mostrar u ocultar la contraseña */}
               <button
                 type="button"
                 className="login-toggle"
-                onClick={() => setMostrarContrasena((valor) => !valor)}
-                aria-label={mostrarContrasena ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                aria-pressed={mostrarContrasena}
-                disabled={cargando}
+                onClick={() => setShowPassword((value) => !value)}
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                aria-pressed={showPassword}
+                disabled={loading}
               >
-                <IconoOjo tachado={mostrarContrasena} />
+                <EyeIcon crossed={showPassword} />
               </button>
             </div>
           </div>
@@ -261,13 +261,13 @@ export default function Login() {
           {/* Zona de error, siempre arriba del botón */}
           {error ? (
             <p key={errorId} className="login-error" role="alert">
-              <IconoAlerta />
+              <AlertIcon />
               <span>{error}</span>
             </p>
           ) : null}
 
-          <button className="login-submit" type="submit" disabled={cargando}>
-            {cargando ? (
+          <button className="login-submit" type="submit" disabled={loading}>
+            {loading ? (
               <>
                 <span className="login-spinner" aria-hidden="true" />
                 Entrando...
@@ -304,37 +304,37 @@ export default function Login() {
 
       {/* Partículas de luz que suben por la derecha */}
       <div className="deco-particles" aria-hidden="true">
-        {PARTICULAS.map(([x, tam, opacidad, duracion, retraso], i) => (
+        {PARTICLES.map(([x, size, opacity, duration, delay], i) => (
           <span
             key={i}
             style={{
               '--x': `${x}%`,
-              '--size': `${tam}px`,
-              '--o': opacidad,
-              '--dur': `${duracion}s`,
-              '--delay': `${retraso}s`,
+              '--size': `${size}px`,
+              '--o': opacity,
+              '--dur': `${duration}s`,
+              '--delay': `${delay}s`,
             }}
           />
         ))}
       </div>
 
       {/* Chips flotantes de vidrio */}
-      {CHIPS.map((texto, i) => (
-        <span key={texto} className={`deco-chip deco-chip--${i + 1}`} aria-hidden="true">
-          {texto}
+      {CHIPS.map((text, i) => (
+        <span key={text} className={`deco-chip deco-chip--${i + 1}`} aria-hidden="true">
+          {text}
         </span>
       ))}
 
       {/* Redes sociales (únicos elementos decorativos interactivos) */}
       <nav className="deco-social" aria-label="Redes sociales">
         <a href="#" aria-label="Instagram de Distrito 23">
-          <IconoInstagram />
+          <InstagramIcon />
         </a>
         <a href="#" aria-label="TikTok de Distrito 23">
-          <IconoTikTok />
+          <TikTokIcon />
         </a>
         <a href="#" aria-label="Facebook de Distrito 23">
-          <IconoFacebook />
+          <FacebookIcon />
         </a>
       </nav>
 
@@ -347,11 +347,11 @@ export default function Login() {
       {/* Cinta inferior en movimiento (dos copias para el bucle) */}
       <div className="deco-ticker" aria-hidden="true">
         <div className="deco-ticker-track">
-          {[0, 1].map((copia) => (
-            <span key={copia} className="deco-ticker-group">
-              {[...FRASES_CINTA, ...FRASES_CINTA].map((frase, i) => (
+          {[0, 1].map((copy) => (
+            <span key={copy} className="deco-ticker-group">
+              {[...TICKER_PHRASES, ...TICKER_PHRASES].map((phrase, i) => (
                 <span key={i}>
-                  {frase} <span className="deco-ticker-star">✦</span>{' '}
+                  {phrase} <span className="deco-ticker-star">✦</span>{' '}
                 </span>
               ))}
             </span>
