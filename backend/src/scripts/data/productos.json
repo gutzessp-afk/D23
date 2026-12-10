@@ -1,0 +1,342 @@
+[
+  {
+    "name": "Sudadera VØRNE Wolf",
+    "description": "Sudadera negra oversized con estampado de lobo futurista en blanco y turquesa.",
+    "category": "Sudaderas",
+    "collectionId": "catalog",
+    "price": 599.99,
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "stock": 10,
+    "imageUrl": "/products/catalog/vorne-wolf.png"
+  },
+  {
+    "name": "Sudadera Dragon",
+    "description": "Sudadera urbana con estampado de dragón rojo.",
+    "category": "Sudaderas",
+    "collectionId": "catalog",
+    "price": 599.99,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 10,
+    "imageUrl": "/products/catalog/hoodie-dragon.png"
+  },
+  {
+    "name": "Playera NEXORA Urban",
+    "description": "Playera oversized blanca con ilustraciones de arquitectura urbana y gráficos azules.",
+    "category": "Playeras",
+    "collectionId": "catalog",
+    "price": 299,
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "stock": 5,
+    "imageUrl": "/products/catalog/nexora-white.png"
+  },
+  {
+    "name": "Gorra Urban Classic",
+    "description": "Gorra de estilo urbano y casual.",
+    "category": "Gorras",
+    "collectionId": "catalog",
+    "price": 249,
+    "sizes": [
+      "Única"
+    ],
+    "stock": 8,
+    "imageUrl": "/products/catalog/urban-classic.png"
+  },
+  {
+    "name": "Pantalón Baggy Denim",
+    "description": "Pantalón de mezclilla con corte amplio y estilo urbano.",
+    "category": "Pantalones",
+    "collectionId": "catalog",
+    "price": 799,
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "stock": 6,
+    "imageUrl": "/products/catalog/baggy-denim.png"
+  },
+  {
+    "name": "Playera Tiger Blue",
+    "description": "Playera azul oversized con estampado de tigre futurista en amarillo.",
+    "category": "Playeras",
+    "collectionId": "catalog",
+    "price": 349,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 15,
+    "imageUrl": "/products/catalog/tiger-blue.png"
+  },
+  {
+    "name": "Playera Urban White",
+    "description": "Playera clara con estampado artístico de estilo urbano.",
+    "category": "Playeras",
+    "collectionId": "catalog",
+    "price": 329,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": 12,
+    "imageUrl": "/products/catalog/urban-white.png"
+  },
+  {
+    "name": "Sudadera KRAIV",
+    "description": "Sudadera beige con estampados abstractos en negro y naranja.",
+    "category": "Sudaderas",
+    "collectionId": "catalog",
+    "price": 649,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 10,
+    "imageUrl": "/products/catalog/kraiv-beige.png"
+  },
+  {
+    "name": "Sudadera Urban Beige",
+    "description": "Sudadera beige con ilustración de calavera y llamas naranjas.",
+    "category": "Sudaderas",
+    "collectionId": "catalog",
+    "price": 699,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 8,
+    "imageUrl": "/products/catalog/urban-beige.png"
+  },
+  {
+    "name": "Pantalón Cargo Olive",
+    "description": "Pantalón cargo verde militar con bolsillos de estilo urbano.",
+    "category": "Pantalones",
+    "collectionId": "catalog",
+    "price": 849,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 10,
+    "imageUrl": "/products/catalog/cargo-olive.png"
+  },
+  {
+    "name": "Playera RAVOK Snake",
+    "description": "Playera verde militar con estampado de serpiente y detalles rojos.",
+    "category": "Playeras",
+    "collectionId": "catalog",
+    "price": 299,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 18,
+    "imageUrl": "/products/catalog/ravok-snake.png"
+  },
+  {
+    "name": "Chaqueta Denim Japan",
+    "description": "Chaqueta de mezclilla con bordados inspirados en el arte japonés.",
+    "category": "Sudaderas",
+    "collectionId": "catalog",
+    "price": 799,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 9,
+    "imageUrl": "/products/catalog/denim-jacket.png"
+  },
+  {
+    "name": "Sudadera Urban Crown D23",
+    "description": "Sudadera negra con corona, grafiti y detalles turquesa.",
+    "category": "Sudaderas",
+    "collectionId": "originals",
+    "price": 749,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 12,
+    "imageUrl": "/products/originals/urban-crown.png"
+  },
+  {
+    "name": "Playera Graffiti 23",
+    "description": "Playera oversized con estampado artístico Distrito 23.",
+    "category": "Playeras",
+    "collectionId": "originals",
+    "price": 399,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 15,
+    "imageUrl": "/products/originals/graffiti-23.png"
+  },
+  {
+    "name": "Chaqueta Distrito Black",
+    "description": "Chaqueta urbana con bordados y parches personalizados.",
+    "category": "Sudaderas",
+    "collectionId": "originals",
+    "price": 1199,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 7,
+    "imageUrl": "/products/originals/distrito-black.png"
+  },
+  {
+    "name": "Gorra Crown D23",
+    "description": "Gorra negra con corona bordada y detalles turquesa.",
+    "category": "Gorras",
+    "collectionId": "originals",
+    "price": 349,
+    "sizes": [
+      "Única"
+    ],
+    "stock": 10,
+    "imageUrl": "/products/originals/crown-cap.png"
+  },
+  {
+    "name": "Playera Dragon Street",
+    "description": "Playera negra con estampado de dragón rojo.",
+    "category": "Playeras",
+    "collectionId": "street",
+    "price": 449,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 12,
+    "imageUrl": "/products/street/dragon-street.png"
+  },
+  {
+    "name": "Sudadera Purple Flame",
+    "description": "Sudadera urbana con estampado de llamas moradas.",
+    "category": "Sudaderas",
+    "collectionId": "street",
+    "price": 799,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 9,
+    "imageUrl": "/products/street/purple-flame.png"
+  },
+  {
+    "name": "Pantalón Cargo Urban",
+    "description": "Pantalón cargo inspirado en la moda techwear.",
+    "category": "Pantalones",
+    "collectionId": "street",
+    "price": 899,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 10,
+    "imageUrl": "/products/street/cargo-urban.png"
+  },
+  {
+    "name": "Playera Dark Skull",
+    "description": "Playera oversized con ilustración artística de calavera.",
+    "category": "Playeras",
+    "collectionId": "street",
+    "price": 499,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 11,
+    "imageUrl": "/products/street/dark-skull.png"
+  },
+  {
+    "name": "Chaqueta Midnight",
+    "description": "Chaqueta premium con bordados y detalles exclusivos.",
+    "category": "Sudaderas",
+    "collectionId": "limited",
+    "price": 1299,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 5,
+    "imageUrl": "/products/limited/midnight.png"
+  },
+  {
+    "name": "Sudadera Neon Dragon",
+    "description": "Sudadera negra con ilustración de dragón turquesa.",
+    "category": "Sudaderas",
+    "collectionId": "limited",
+    "price": 999,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 6,
+    "imageUrl": "/products/limited/neon-dragon.png"
+  },
+  {
+    "name": "Playera Cyber Street",
+    "description": "Playera con ilustraciones futuristas de estilo cyberpunk.",
+    "category": "Playeras",
+    "collectionId": "limited",
+    "price": 599,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 8,
+    "imageUrl": "/products/limited/cyber-street.png"
+  },
+  {
+    "name": "Sudadera Black Edition",
+    "description": "Sudadera premium negra con detalles gráficos dorados.",
+    "category": "Sudaderas",
+    "collectionId": "limited",
+    "price": 1099,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": 4,
+    "imageUrl": "/products/limited/black-edition.png"
+  }
+]

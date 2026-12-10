@@ -1,7 +1,7 @@
 # Plan técnico — Spec 001 · MVP de la tienda D23
 
-> **Fase SDD:** 5. Plan técnico · **Versión:** v1.0 (1 dic 2026)
-> **Spec de origen:** [`spec.md`](./spec.md) v0.3 · **Jira:** SCRUM-45 (H7)
+> **Fase SDD:** 5. Plan técnico · **Versión:** v1.2 (10 dic 2026: notas del QA: excepción de nombres de páginas, mensajes de error, CORS y dependencias de desarrollo)
+> **Spec de origen:** [`spec.md`](./spec.md) v0.4 · **Jira:** SCRUM-45 (H7)
 > Este documento dice **cómo** se construye lo que pide la spec. Si algo de
 > aquí contradice a la spec, manda la spec y este plan se corrige.
 
@@ -38,10 +38,11 @@
 | `name` | String | obligatorio, 2–80 caracteres |
 | `description` | String | opcional |
 | `category` | String | `Playeras`, `Sudaderas`, `Pantalones`, `Gorras`, `Accesorios` |
+| `collectionId` | String | `catalog` (por defecto), `originals`, `street` o `limited`; sección de la tienda donde aparece (pantallas de Colección) |
 | `price` | Number | > 0, MXN, hasta 2 decimales |
 | `sizes` | [String] | al menos una de `XS, S, M, L, XL, XXL, Única` |
 | `stock` | Number | entero ≥ 0 |
-| `imageUrl` | String | opcional, URL (C-05) |
+| `imageUrl` | String | opcional, URL `http(s)` o ruta de `frontend/public` como `/products/...` (C-05) |
 | `createdBy` | ObjectId → `User` | obligatorio; el admin que lo creó |
 | `createdAt`, `updatedAt` | Date | automáticos |
 
@@ -52,7 +53,7 @@
 
 | Método | Ruta | Protección | Respuestas | RF |
 |---|---|---|---|---|
-| POST | `/api/auth/login` | pública | 200 `{ token, user: { id, name, role } }` · 400 falta dato · 401 "Credenciales inválidas" | RF-01, RF-02, RF-03 |
+| POST | `/api/auth/login` | pública | 200 `{ token, user: { id, name, email, role } }` · 400 falta dato · 401 "Credenciales inválidas" | RF-01, RF-02, RF-03 |
 | GET | `/api/products` | pública | 200 lista ordenada por `createdAt` desc | RF-07 |
 | GET | `/api/products/:id` | pública | 200 producto · 404 "Producto no encontrado" | RF-08 |
 | POST | `/api/products` | `verifyToken` + `requireAdmin` | 201 creado · 400 validación · 401 · 403 | RF-09, RF-12, RF-13 |
@@ -60,6 +61,12 @@
 | DELETE | `/api/products/:id` | `verifyToken` + `requireAdmin` | 200 eliminado · 401 · 403 · 404 | RF-11, RF-12 |
 
 Formato de error único: `{ "message": "texto para el usuario", "field": "campo opcional" }`.
+
+Mensajes elegidos en el QA (10 dic) donde la spec no fija el texto:
+login "El correo es obligatorio", "La contraseña es obligatoria", "El correo
+y la contraseña son obligatorios"; precio "El precio debe ser mayor que 0" y
+"El precio puede tener máximo 2 decimales"; genérico "El valor de este campo
+no es válido".
 Nunca se envían trazas ni detalles internos (RNF-02).
 
 ## 4. Flujo de autenticación (JWT)
@@ -96,10 +103,11 @@ D23/
 │   │   ├── app.js            → Express, CORS, JSON, rutas, manejador de errores
 │   │   ├── server.js         → conexión a MongoDB y arranque
 │   │   ├── models/           → User.js, Product.js
-│   │   ├── controllers/      → authController.js, productController.js
+│   │   ├── controllers/      → auth.controller.js, productController.js
+│   │   ├── repositories/     → userRepository.js (busca al usuario y compara la contraseña)
 │   │   ├── routes/           → auth.routes.js, product.routes.js
 │   │   ├── middleware/       → verifyToken.js, requireAdmin.js, errorHandler.js
-│   │   └── scripts/seedAdmin.js  → crea el admin inicial (C-01)
+│   │   └── scripts/          → seedAdmin.js (admin inicial, C-01) · seedProducts.js (24 prendas de ejemplo)
 │   ├── .env.example
 │   └── package.json
 └── frontend/
@@ -107,15 +115,22 @@ D23/
     │   ├── main.jsx, App.jsx → rutas
     │   ├── services/api.js   → fetch + token + manejo de 401
     │   ├── context/AuthContext.jsx
-    │   ├── components/       → Navbar, ProductCard, ProductForm, ProtectedRoute
-    │   └── pages/            → Catalog, ProductDetail, Login, Admin/ProductNew, Admin/ProductEdit
+    │   ├── components/       → ProductCard, ProductForm, PrivateRoute, DropCountdown
+    │   └── pages/            → Inicio, Catalogo, Coleccion, DetalleColeccion, DetalleProducto,
+    │                           Login, PanelAdmin, Admin/ProductNew, Admin/ProductEdit
     ├── .env.example
     └── package.json
 ```
 
-**Rutas del frontend:** `/` catálogo · `/producto/:id` detalle · `/login` ·
-`/admin/productos/nuevo` · `/admin/productos/:id/editar` (las de admin van
-dentro de `ProtectedRoute`).
+**Rutas del frontend:** `/` inicio · `/catalogo` · `/coleccion` ·
+`/coleccion/:collectionId` · `/producto/:id` detalle · `/login` · `/admin`
+panel (lista, editar y eliminar) · `/admin/productos/nuevo` ·
+`/admin/productos/:id/editar` (las de admin van dentro de `PrivateRoute`).
+
+**Excepción a la Constitución 12:** los nombres de las páginas (`Inicio`,
+`Catalogo`, `Coleccion`, `DetalleColeccion`, `DetalleProducto`, `PanelAdmin`)
+se dejan en español porque coinciden con las rutas que ve el usuario. El resto
+del código usa inglés.
 
 ## 6. Librerías (justificadas)
 
@@ -129,6 +144,10 @@ dentro de `ProtectedRoute`).
 | dotenv | backend | leer variables de entorno |
 | react, react-dom, vite | frontend | pantallas y servidor de desarrollo |
 | react-router-dom | frontend | navegación entre pantallas |
+| eslint (+ plugins de React) | frontend, solo desarrollo | revisar el código con `npm run lint` |
+| @vitejs/plugin-react | frontend, solo desarrollo | Vite con React |
+| @types/react, @types/react-dom | frontend, solo desarrollo | ayuda del editor |
+| globals | frontend, solo desarrollo | configuración de eslint |
 
 No se agrega ninguna otra dependencia sin actualizar antes este plan.
 
@@ -136,16 +155,23 @@ No se agrega ninguna otra dependencia sin actualizar antes este plan.
 
 `backend/.env.example`
 ```
-PORT=4000
-MONGODB_URI=mongodb://localhost:27017/d23
-JWT_SECRET=cambia-esto-por-una-clave-larga
+PORT=3000
+JWT_SECRET=reemplaza-con-una-cadena-larga-y-aleatoria
+ADMIN_EMAIL=admin@d23.com
+ADMIN_PASSWORD=reemplaza-con-una-contrasena-de-desarrollo
+ADMIN_NAME=Administrador D23
+MONGODB_URI=mongodb+srv://USUARIO:CONTRASENA@<cluster>.mongodb.net/D23
 CORS_ORIGIN=http://localhost:5173
 ```
-`frontend/.env.example`
+`frontend/.env.example` (opcional): en desarrollo Vite manda `/api` al
+puerto 3000 con su proxy, así que no hace falta configurar nada.
 ```
-VITE_API_URL=http://localhost:4000/api
+# VITE_API_URL=http://localhost:3000/api
 ```
 Los archivos `.env` reales están en `.gitignore` (RNF-01).
+
+CORS solo permite `CORS_ORIGIN`; el navegador bloquea cualquier otro origen
+(verificado en QA, API-21).
 
 ## 8. Decisiones técnicas
 

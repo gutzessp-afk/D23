@@ -18,6 +18,9 @@ por token JWT.
 | Instalar | `npm install` | `npm install` |
 | Desarrollo | `npm run dev` | `npm run dev` |
 | Crear admin inicial | `npm run seed` | — |
+| Cargar prendas de ejemplo | `npm run seed:products` | — |
+| Revisar código | — | `npm run lint` |
+| Compilar | — | `npm run build` |
 
 ## Estilo
 - JavaScript con módulos ES. Componentes de React como funciones con hooks.

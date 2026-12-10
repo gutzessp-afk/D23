@@ -50,7 +50,7 @@ El MVP es una **tienda web** donde:
 | 1. Comprender | Este README, `spec.md` §1–4 y la épica SCRUM-5 en Jira |
 | 2. Scrum Planning | Jira: Sprint 0 (26 nov – 10 dic 2026), historias H1–H7 (SCRUM-16..22, 23 puntos), subtareas SCRUM-23..48, responsables, Sprint Goal y DoD (SCRUM-13). Evidencia: `docs/Sprint_Planning_Sprint0_D23.pdf` (SCRUM-12) |
 | 3. Especificar | `specs/001-tienda-mvp/spec.md`, `docs/constitution.md`, `AGENTS.md` |
-| 4. Clarificar | `spec.md` §12: C-01..C-08 con respuesta propuesta, pendiente de aprobación de Carisa (SCRUM-43) |
+| 4. Clarificar | `spec.md` §12: C-01..C-08 con respuesta propuesta, pendiente de aprobación de Areli (SCRUM-43) |
 | 5. Plan técnico | `specs/001-tienda-mvp/plan.md` (SCRUM-45) |
 | 6. Descomponer | `specs/001-tienda-mvp/tasks.md` (SCRUM-46) |
 
@@ -80,8 +80,8 @@ El MVP es una **tienda web** donde:
 |---|---|---|
 | Gutz (Tadeo Nicolas) | Líder / Scrum Master | Login completo (H1–H3), esqueleto del backend, guardar prendas (SCRUM-37), plan.md, Sprint Review y revisión de todos los PR |
 | Jesús Alberto Rosario Cortés | Desarrollador | Catálogo (H4, H5): esqueleto React, modelo y lista de prendas, formulario de agregar, cambiar/borrar en el servidor; tasks.md |
-| Carisa Mendez Ortiz | Documentación SDD + pantallas simples | H6, pantalla de detalle, pantalla de editar/borrar, aprobar C-01..C-08 (SCRUM-43), revisar constitution y AGENTS, Retrospectiva |
-| Areli Maday Avendaño Vera | Pruebas + README | Pruebas manuales de cada RF y README de instalación |
+| Carisa Mendez Ortiz | Documentación SDD + pantallas simples | H6, pantalla de detalle, pantalla de editar/borrar, revisar constitution y AGENTS, Retrospectiva |
+| Areli Maday Avendaño Vera | Product Owner + pruebas + README | Aprobar C-01..C-08 (SCRUM-43), pruebas manuales de cada RF y README de instalación |
 
 ## 7. Estructura del repositorio
 
@@ -90,7 +90,8 @@ D23/
 ├── README.md
 ├── AGENTS.md
 ├── backend/               ← API Express + MongoDB
-├── frontend/              ← React + Vite
+├── frontend/              ← React + Vite (fotos de prendas en public/products)
+├── documentacion-personal/ ← notas SDD personales de Jesús (la versión oficial está en specs/)
 ├── docs/
 │   ├── constitution.md
 │   └── Sprint_Planning_Sprint0_D23.pdf
@@ -103,7 +104,41 @@ D23/
 
 ## 8. Instalación
 
-_(se completa en SCRUM-47 cuando existan los esqueletos de backend y frontend)_
+Necesitas Node.js 22 o más nuevo y acceso a la base de MongoDB Atlas del equipo.
+
+**1. Backend** (terminal 1)
+
+```bash
+cd backend
+npm install
+cp .env.example .env      # en Windows: Copy-Item .env.example .env
+# Llena .env: MONGODB_URI, JWT_SECRET, ADMIN_EMAIL y ADMIN_PASSWORD
+npm run seed              # crea al administrador (solo la primera vez)
+npm run seed:products     # carga las 24 prendas de ejemplo (solo si la base está vacía)
+npm run dev               # API en http://localhost:3000
+```
+
+**2. Frontend** (terminal 2)
+
+```bash
+cd frontend
+npm install
+npm run dev               # tienda en http://localhost:5173
+```
+
+No hace falta `.env` en el frontend: Vite manda `/api` al puerto 3000.
+
+**3. Probar**
+
+| Qué | Dónde |
+|---|---|
+| Inicio, catálogo, colecciones y detalle (públicos) | http://localhost:5173 |
+| Iniciar sesión con el correo y contraseña de `ADMIN_EMAIL` / `ADMIN_PASSWORD` | http://localhost:5173/login |
+| Panel: ver, editar y eliminar prendas | http://localhost:5173/admin |
+| Agregar prenda | botón **+ Agregar prenda** |
+
+API: `POST /api/auth/login` · `GET /api/products` · `GET /api/products/:id` ·
+`POST`, `PUT /:id`, `DELETE /:id` en `/api/products` (requieren token de admin).
 
 ## 9. Visión futura (fuera de este curso)
 

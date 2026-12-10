@@ -1,0 +1,284 @@
+/* ========================================
+   DISTRITO 23 - TARJETAS PREMIUM
+======================================== */
+
+.d23-product-card {
+  --card-accent: #00dfd9;
+
+  background: #141414;
+  border: 1px solid #303030;
+  border-bottom: 3px solid var(--card-accent);
+  overflow: hidden;
+
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.d23-product-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--card-accent);
+  box-shadow: 0 8px 30px rgba(0, 223, 217, 0.15);
+}
+
+/* Fotografía de la prenda */
+
+.d23-product-card .product-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #222222;
+  overflow: hidden;
+}
+
+.d23-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.d23-image-link > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.d23-product-card:hover .d23-image-link > img {
+  transform: scale(1.07);
+}
+
+/* Etiqueta de colección */
+
+.d23-product-card .d23-product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+
+  background: #080808;
+  border-left: 3px solid var(--card-accent);
+  color: var(--card-accent);
+
+  padding: 9px 12px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+/* Disponibilidad sobre la imagen */
+
+.d23-product-card .d23-stock-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 3;
+
+  padding: 7px 10px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.d23-product-card .d23-stock-badge.available {
+  background: var(--card-accent);
+  color: #080808;
+}
+
+.d23-product-card .d23-stock-badge.soldout {
+  background: #a52727;
+  color: #ffffff;
+}
+
+/* Imagen alternativa */
+
+.d23-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+  background: #181818;
+}
+
+.d23-product-card .d23-image-placeholder img {
+  width: 65%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.55;
+}
+
+.d23-image-placeholder p {
+  color: #999999;
+  font-size: 12px;
+}
+
+/* Información */
+
+.d23-product-card .product-info {
+  padding: 22px 18px;
+  background: linear-gradient(
+    135deg,
+    #1b1b1b,
+    #101010
+  );
+}
+
+.d23-product-card .product-category {
+  color: var(--card-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.d23-product-card .product-info h3 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+/* Precio */
+
+.d23-product-card .product-price {
+  color: var(--card-accent);
+  font-size: 27px;
+  font-weight: 900;
+  margin: 5px 0 20px;
+}
+
+.d23-product-card .product-price small {
+  color: #999999;
+  font-size: 10px;
+}
+
+/* Tallas */
+
+.d23-card-size-label {
+  color: #999999;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.d23-card-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.d23-card-sizes span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 30px;
+  min-height: 30px;
+  padding: 5px 8px;
+
+  background: #222222;
+  border: 1px solid #404040;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.d23-card-sizes small {
+  color: #999999;
+}
+
+/* Existencias */
+
+.d23-card-stock {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 15px 0;
+  margin-top: auto;
+  border-top: 1px solid #303030;
+}
+
+.d23-stock-available {
+  color: var(--card-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.d23-stock-soldout {
+  color: #ff6262;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.d23-card-stock small {
+  color: #999999;
+  font-size: 10px;
+}
+
+/* Botón de detalles */
+
+.d23-product-card .product-link {
+  display: block;
+  margin-top: 5px;
+  padding: 15px 12px;
+
+  background: var(--card-accent);
+  color: #080808;
+  border: 1px solid var(--card-accent);
+
+  text-align: center;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 75%,
+    94% 100%,
+    0 100%
+  );
+
+  transition: background 0.25s;
+}
+
+.d23-product-card .product-link:hover {
+  background: #ffffff;
+  color: #080808;
+}
+
+/* Celulares */
+
+@media (max-width: 768px) {
+  .d23-product-card .product-info {
+    padding: 16px;
+  }
+
+  .d23-product-card .product-info h3 {
+    font-size: 18px;
+  }
+
+  .d23-product-card .product-price {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d23-product-card,
+  .d23-product-card * {
+    transition: none;
+  }
+}
