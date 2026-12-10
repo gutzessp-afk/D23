@@ -95,12 +95,13 @@ function ProductForm({ onSave, initialProduct = null, submitLabel = 'Guardar pre
       newErrors.category = 'Selecciona una categoría válida.';
     }
 
-    if (
-      !/^\d+(\.\d{1,2})?$/.test(form.price) ||
-      !Number.isFinite(Number(form.price)) ||
-      Number(form.price) <= 0
-    ) {
-      newErrors.price = 'Ingresa un precio mayor a cero con máximo dos decimales.';
+    // RF-13: mismo texto que la spec y que el servidor
+    const price = form.price.trim();
+
+    if (!/^-?\d+(\.\d+)?$/.test(price) || Number(price) <= 0) {
+      newErrors.price = 'El precio debe ser mayor que 0';
+    } else if (!/^\d+(\.\d{1,2})?$/.test(price)) {
+      newErrors.price = 'El precio puede tener máximo 2 decimales';
     }
 
     if (form.sizes.length === 0) {
