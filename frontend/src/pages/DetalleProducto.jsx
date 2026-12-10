@@ -201,7 +201,8 @@ function DetalleProducto() {
             <div className="detail-info">
 
               <span className="detail-category">
-                {collectionName || `D23 / ${product.category}`}
+                {/* RF-08: la categoría siempre se muestra */}
+                {`${collectionName || 'D23'} / ${product.category}`}
               </span>
 
               <h1>{product.name}</h1>
@@ -252,7 +253,8 @@ function DetalleProducto() {
                         : 'unidades'}!
                     </p>
                   ) : (
-                    <p>EDICIÓN AGOTADA</p>
+                    // RF-08: con stock 0 se muestra "Agotado"
+                    <p>Agotado · edición terminada</p>
                   )}
 
                 </div>

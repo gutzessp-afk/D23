@@ -24,15 +24,15 @@ try {
     throw new Error('Primero crea al administrador con: npm run seed')
   }
 
-  const existentes = await Product.countDocuments()
-  if (existentes > 0) {
-    console.log(`Ya hay ${existentes} productos; no se agregó nada`)
+  const existingCount = await Product.countDocuments()
+  if (existingCount > 0) {
+    console.log(`Ya hay ${existingCount} productos; no se agregó nada`)
   } else {
-    const archivo = new URL('./data/productos.json', import.meta.url)
-    const productos = JSON.parse(await readFile(archivo, 'utf8'))
+    const dataFile = new URL('./data/productos.json', import.meta.url)
+    const products = JSON.parse(await readFile(dataFile, 'utf8'))
 
-    await Product.insertMany(productos.map((producto) => ({ ...producto, createdBy: admin._id })))
-    console.log(`Productos creados: ${productos.length}`)
+    await Product.insertMany(products.map((product) => ({ ...product, createdBy: admin._id })))
+    console.log(`Productos creados: ${products.length}`)
   }
 } catch (error) {
   console.error('Error:', error.message)

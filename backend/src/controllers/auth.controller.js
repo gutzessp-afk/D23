@@ -6,13 +6,20 @@ export async function login(req, res) {
   try {
     const { email, password } = req.body ?? {}
 
-    if (
-      typeof email !== 'string' ||
-      typeof password !== 'string' ||
-      !email.trim() ||
-      !password.trim()
-    ) {
-      return res.status(400).json({ message: 'Correo y contraseña son obligatorios' })
+    // RF-01: si falta un dato, se dice cuál
+    const missingEmail = typeof email !== 'string' || !email.trim()
+    const missingPassword = typeof password !== 'string' || !password.trim()
+
+    if (missingEmail && missingPassword) {
+      return res.status(400).json({ message: 'El correo y la contraseña son obligatorios', field: 'email' })
+    }
+
+    if (missingEmail) {
+      return res.status(400).json({ message: 'El correo es obligatorio', field: 'email' })
+    }
+
+    if (missingPassword) {
+      return res.status(400).json({ message: 'La contraseña es obligatoria', field: 'password' })
     }
 
     const user = await authenticate(email, password)
