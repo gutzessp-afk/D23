@@ -128,8 +128,17 @@ export default function Login() {
   // Valida en el cliente antes de llamar al servidor.
   // Devuelve el mensaje de error o una cadena vacía si todo está bien.
   function validar() {
-    if (!correo.trim() || !contrasena) {
-      return 'Completa todos los campos'
+    // RF-01: se indica qué dato falta
+    if (!correo.trim() && !contrasena) {
+      return 'Ingresa tu correo y tu contraseña'
+    }
+
+    if (!correo.trim()) {
+      return 'Ingresa tu correo'
+    }
+
+    if (!contrasena) {
+      return 'Ingresa tu contraseña'
     }
 
     if (!EMAIL_PATTERN.test(correo.trim())) {
