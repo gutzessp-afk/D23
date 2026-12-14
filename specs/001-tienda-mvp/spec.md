@@ -1,6 +1,6 @@
 # Spec 001 — MVP de la tienda D23
 
-> **Estado:** v0.4 (respuestas de clarificación propuestas, pendientes de aprobación de Areli) · **Sprint:** Sprint 0, 26 nov – 10 dic 2026
+> **Estado:** v0.4.1 (respuestas de clarificación propuestas, pendientes de aprobación de Areli) · **Sprint:** Sprint 0, 26 nov – 10 dic 2026
 > **Equipo:** Team D23 (Gutz, Jesús, Carisa, Areli) · **Jira:** proyecto TEAM D23 (clave SCRUM)
 > **Fase SDD:** 3. Especificar (y 4. Clarificar, ver sección final)
 
@@ -229,7 +229,7 @@ Los detalles técnicos (endpoints, estructura de carpetas, librerías) van en
 
 - Cada RF tiene al menos una prueba que demuestra su cumplimiento.
 - Cada historia cumple la **Definition of Done**: cumple sus RF y criterios
-  de aceptación, se desarrolló en una rama `feature/SCRUM-#`, tiene un Pull
+  de aceptación, se desarrolló en la rama personal de su responsable (o en una rama `fix/SCRUM-#`), tiene un Pull
   Request revisado por otro integrante y unido a `develop`, fue probada y su
   ticket está en Done en Jira.
 - La demo del 10 de diciembre muestra: inicio de sesión correcto e
@@ -262,3 +262,4 @@ cualquier cambio se refleja en los RF afectados.
 | v0.2 | 27 nov 2026 | Recorte al alcance de la guía: login JWT + CRUD de productos, dos modelos. |
 | v0.3 | 1 dic 2026 | Se agregan C-06 a C-08 y respuestas propuestas a C-01..C-08; equipo y Jira actualizados. Se simplifica la spec y se renumeran las secciones. |
 | v0.4 | 10 dic 2026 | Se agregan las mejoras visuales (§4, §5, RF-14) tras el QA; el aprobador de C-01..C-08 pasa a Areli. |
+| v0.4.1 | 10 dic 2026 | §11: la Definition of Done usa la rama personal de cada integrante (o `fix/SCRUM-#`) → `develop` → `main`, el flujo que usó el equipo. Sin cambios en los RF. |
