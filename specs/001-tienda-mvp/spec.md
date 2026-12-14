@@ -1,6 +1,6 @@
 # Spec 001 — MVP de la tienda D23
 
-> **Estado:** v0.4 (respuestas de clarificación propuestas, pendientes de aprobación de Areli) · **Sprint:** Sprint 0, 26 nov – 10 dic 2026
+> **Estado:** v0.4.2 (respuestas de clarificación aprobadas por Areli, SCRUM-43) · **Sprint:** Sprint 0, 26 nov – 10 dic 2026
 > **Equipo:** Team D23 (Gutz, Jesús, Carisa, Areli) · **Jira:** proyecto TEAM D23 (clave SCRUM)
 > **Fase SDD:** 3. Especificar (y 4. Clarificar, ver sección final)
 
@@ -229,7 +229,7 @@ Los detalles técnicos (endpoints, estructura de carpetas, librerías) van en
 
 - Cada RF tiene al menos una prueba que demuestra su cumplimiento.
 - Cada historia cumple la **Definition of Done**: cumple sus RF y criterios
-  de aceptación, se desarrolló en una rama `feature/SCRUM-#`, tiene un Pull
+  de aceptación, se desarrolló en la rama personal de su responsable (o en una rama `fix/SCRUM-#`), tiene un Pull
   Request revisado por otro integrante y unido a `develop`, fue probada y su
   ticket está en Done en Jira.
 - La demo del 10 de diciembre muestra: inicio de sesión correcto e
@@ -239,20 +239,19 @@ Los detalles técnicos (endpoints, estructura de carpetas, librerías) van en
 ## 12. Preguntas para clarificar (fase 4)
 
 Las respuestas se propusieron el 1 dic 2026 a partir de la reunión del
-28 nov. **Están pendientes de aprobación de Areli** (Product Owner, tarea SCRUM-43 en
-Jira). Cuando las apruebe, el estado cambia a "Resuelta" con la fecha, y
-cualquier cambio se refleja en los RF afectados.
+28 nov. **Areli (Product Owner) las aprobó sin cambios** (tarea SCRUM-43 en
+Jira), así que los RF afectados no cambian.
 
-| # | Pregunta | Respuesta propuesta | RF afectado | Estado |
+| # | Pregunta | Respuesta | RF afectado | Estado |
 |---|---|---|---|---|
-| C-01 | ¿Cómo se crean los administradores? | Con un script de datos iniciales (seed). No hay registro público. | RF-01, §4 | Propuesta · pendiente de aprobación |
-| C-02 | ¿Habrá usuarios con rol `cliente` en este Sprint? | El rol existe en los datos solo para probar RF-12. No hay pantallas para clientes. | RF-12 | Propuesta · pendiente de aprobación |
-| C-03 | ¿Qué categorías y tallas se usan? | Sí: Playeras, Sudaderas, Pantalones, Gorras, Accesorios; tallas XS, S, M, L, XL, XXL, Única. | RF-09, RF-13 | Propuesta · pendiente de aprobación |
-| C-04 | ¿Moneda y país? | Pesos mexicanos (MXN), México. | RF-09 | Propuesta · pendiente de aprobación |
-| C-05 | ¿El producto lleva foto? | Opcional, como enlace (URL) a una imagen. No se suben archivos. | §5 Producto | Propuesta · pendiente de aprobación |
-| C-06 | ¿Eliminar borra o solo oculta? | Borra el producto de la base de datos, después de pedir confirmación. | RF-11 | Propuesta · pendiente de aprobación |
-| C-07 | ¿Hace falta búsqueda, filtros o paginación? | No en este Sprint. La lista muestra todo, del más reciente al más antiguo. | RF-07 | Propuesta · pendiente de aprobación |
-| C-08 | ¿La sesión dura 1 hora? | Sí. El token caduca a la hora, no se renueva solo; después hay que volver a iniciar sesión. | RF-02, RF-05 | Propuesta · pendiente de aprobación |
+| C-01 | ¿Cómo se crean los administradores? | Con un script de datos iniciales (seed). No hay registro público. | RF-01, §4 | Aprobada |
+| C-02 | ¿Habrá usuarios con rol `cliente` en este Sprint? | El rol existe en los datos solo para probar RF-12. No hay pantallas para clientes. | RF-12 | Aprobada |
+| C-03 | ¿Qué categorías y tallas se usan? | Sí: Playeras, Sudaderas, Pantalones, Gorras, Accesorios; tallas XS, S, M, L, XL, XXL, Única. | RF-09, RF-13 | Aprobada |
+| C-04 | ¿Moneda y país? | Pesos mexicanos (MXN), México. | RF-09 | Aprobada |
+| C-05 | ¿El producto lleva foto? | Opcional, como enlace (URL) a una imagen. No se suben archivos. | §5 Producto | Aprobada |
+| C-06 | ¿Eliminar borra o solo oculta? | Borra el producto de la base de datos, después de pedir confirmación. | RF-11 | Aprobada |
+| C-07 | ¿Hace falta búsqueda, filtros o paginación? | No en este Sprint. La lista muestra todo, del más reciente al más antiguo. | RF-07 | Aprobada |
+| C-08 | ¿La sesión dura 1 hora? | Sí. El token caduca a la hora, no se renueva solo; después hay que volver a iniciar sesión. | RF-02, RF-05 | Aprobada |
 
 ## 13. Historial de cambios
 
@@ -262,3 +261,5 @@ cualquier cambio se refleja en los RF afectados.
 | v0.2 | 27 nov 2026 | Recorte al alcance de la guía: login JWT + CRUD de productos, dos modelos. |
 | v0.3 | 1 dic 2026 | Se agregan C-06 a C-08 y respuestas propuestas a C-01..C-08; equipo y Jira actualizados. Se simplifica la spec y se renumeran las secciones. |
 | v0.4 | 10 dic 2026 | Se agregan las mejoras visuales (§4, §5, RF-14) tras el QA; el aprobador de C-01..C-08 pasa a Areli. |
+| v0.4.1 | 10 dic 2026 | §11: la Definition of Done usa la rama personal de cada integrante (o `fix/SCRUM-#`) → `develop` → `main`, el flujo que usó el equipo. Sin cambios en los RF. |
+| v0.4.2 | 14 dic 2026 | §12: C-01..C-08 pasan a "Aprobada" (SCRUM-43, Areli). Sin cambios en los RF. |
