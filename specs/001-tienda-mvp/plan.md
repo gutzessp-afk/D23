@@ -1,6 +1,6 @@
 # Plan técnico — Spec 001 · MVP de la tienda D23
 
-> **Fase SDD:** 5. Plan técnico · **Versión:** v1.2 (10 dic 2026: notas del QA: excepción de nombres de páginas, mensajes de error, CORS y dependencias de desarrollo)
+> **Fase SDD:** 5. Plan técnico · **Versión:** v1.3 (10 dic 2026: un solo comando en la raíz con concurrently para instalar y arrancar backend y frontend)
 > **Spec de origen:** [`spec.md`](./spec.md) v0.4 · **Jira:** SCRUM-45 (H7)
 > Este documento dice **cómo** se construye lo que pide la spec. Si algo de
 > aquí contradice a la spec, manda la spec y este plan se corrige.
@@ -94,6 +94,7 @@ Nunca se envían trazas ni detalles internos (RNF-02).
 ```
 D23/
 ├── README.md · AGENTS.md
+├── package.json          → solo scripts: `npm install` y `npm run dev` arrancan backend y frontend juntos
 ├── docs/
 │   ├── constitution.md
 │   └── Sprint_Planning_Sprint0_D23.pdf
@@ -148,6 +149,7 @@ del código usa inglés.
 | @vitejs/plugin-react | frontend, solo desarrollo | Vite con React |
 | @types/react, @types/react-dom | frontend, solo desarrollo | ayuda del editor |
 | globals | frontend, solo desarrollo | configuración de eslint |
+| concurrently | raíz, solo desarrollo | arrancar backend y frontend con un solo `npm run dev` |
 
 No se agrega ninguna otra dependencia sin actualizar antes este plan.
 

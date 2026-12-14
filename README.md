@@ -105,26 +105,24 @@ D23/
 ## 8. Instalación
 
 Necesitas Node.js 22 o más nuevo y acceso a la base de MongoDB Atlas del equipo.
-
-**1. Backend** (terminal 1)
-
-```bash
-cd backend
-npm install
-cp .env.example .env      # en Windows: Copy-Item .env.example .env
-# Llena .env: MONGODB_URI, JWT_SECRET, ADMIN_EMAIL y ADMIN_PASSWORD
-npm run seed              # crea al administrador (solo la primera vez)
-npm run seed:products     # carga las 24 prendas de ejemplo (solo si la base está vacía)
-npm run dev               # API en http://localhost:3000
-```
-
-**2. Frontend** (terminal 2)
+Todo se hace desde la **carpeta principal** del proyecto, en **una sola terminal**.
 
 ```bash
-cd frontend
-npm install
-npm run dev               # tienda en http://localhost:5173
+git clone https://github.com/gutzessp-afk/D23.git
+cd D23
+npm install                         # instala la raíz, el backend y el frontend de una vez
+cp backend/.env.example backend/.env   # en Windows: Copy-Item backend\.env.example backend\.env
+# Llena backend/.env: MONGODB_URI, JWT_SECRET, ADMIN_EMAIL y ADMIN_PASSWORD
+npm run seed                        # crea al admin y carga las 24 prendas (solo la primera vez)
+npm run dev                         # arranca la API (3000) y la tienda (5173) juntas
 ```
+
+En la terminal verás las líneas del backend con `[API]` y las del frontend con `[WEB]`.
+Para detener todo: `Ctrl + C`.
+
+**¿Por qué siguen siendo dos carpetas?** Es la forma normal de un proyecto MERN y la que pide
+la guía: el backend (Express + MongoDB) y el frontend (React + Vite) son dos programas que se
+hablan por la API. El `package.json` de la raíz solo los instala y los arranca juntos.
 
 No hace falta `.env` en el frontend: Vite manda `/api` al puerto 3000.
 

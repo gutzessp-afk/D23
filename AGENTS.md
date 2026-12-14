@@ -13,6 +13,17 @@ por token JWT.
   (`spec.md`, `plan.md`, `tasks.md`).
 
 ## Comandos
+Desde la carpeta principal (recomendado, una sola terminal):
+
+| Acción | Comando en la raíz |
+|---|---|
+| Instalar todo | `npm install` |
+| Arrancar API + tienda | `npm run dev` |
+| Admin + 24 prendas de ejemplo | `npm run seed` |
+| Revisar / compilar el frontend | `npm run lint` · `npm run build` |
+
+Por carpeta (si necesitas solo una parte):
+
 | Acción | backend/ | frontend/ |
 |---|---|---|
 | Instalar | `npm install` | `npm install` |
