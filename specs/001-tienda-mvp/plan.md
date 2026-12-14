@@ -188,9 +188,8 @@ CORS solo permite `CORS_ORIGIN`; el navegador bloquea cualquier otro origen
 | DT-7 | Context API para la sesión, sin Redux | Solo hay un estado global: el usuario. |
 | DT-8 | Pantallas según el diseño aprobado en Google Stitch | El equipo ya aprobó el diseño y el logo (SCRUM-11). |
 
-> DT-2, DT-4, DT-5 y DT-6 dependen de las respuestas C-01..C-08, que siguen
-> **propuestas, pendientes de aprobación** (SCRUM-43). Si cambian, se
-> actualiza este plan.
+> DT-2, DT-4, DT-5 y DT-6 dependen de las respuestas C-01..C-08, que Areli
+> **aprobó sin cambios** (SCRUM-43).
 
 ## 9. Estrategia de pruebas
 
